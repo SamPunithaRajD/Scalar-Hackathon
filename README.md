@@ -261,7 +261,7 @@ Every figure was measured on one laptop (Intel Core i7-1260P, CPU only, int8). F
 ## 🏗️ Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     U([🧑 Person]) -->|speaks| B[Browser<br/>React · Web Audio]
     B -->|:8080| N[nginx<br/>frontend container]
     N -->|/| S[Built React app]
