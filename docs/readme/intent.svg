@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="450" viewBox="0 0 1280 450" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E0A1C"/><stop offset="1" stop-color="#1B1235"/></linearGradient>
+<linearGradient id="brand" x1="0" x2="1"><stop offset="0" stop-color="#8659E8"/><stop offset="1" stop-color="#FF925C"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity="0.04"/></pattern>
+
+</defs>
+<rect width="1280" height="450" rx="24" fill="url(#bg)"/>
+<rect width="1280" height="450" rx="24" fill="url(#grid)"/>
+
+<text x="40" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" letter-spacing="3" fill="#FF925C">// INTENTBRIDGE, STEP BY STEP</text>
+<text x="64" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="2" fill="#7E76A0">HEARD, EXACTLY AS SAID</text>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.040;0.070;0.960;0.990;1" dur="12s" repeatCount="indefinite"/><rect x="64" y="138" width="37" height="40" rx="8" fill="#FFFFFF" fill-opacity="0.05" stroke="#2C2350"/><text x="82.5" y="164" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" fill="#F4F1FF">I</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.080;0.110;0.960;0.990;1" dur="12s" repeatCount="indefinite"/><rect x="111" y="138" width="114" height="40" rx="8" fill="#FFFFFF" fill-opacity="0.05" stroke="#2C2350"/><text x="168.0" y="164" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" fill="#F4F1FF">daughter</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.120;0.150;0.960;0.990;1" dur="12s" repeatCount="indefinite"/><rect x="235" y="138" width="125" height="40" rx="8" fill="#FFFFFF" fill-opacity="0.05" stroke="#2C2350"/><text x="297.5" y="164" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" fill="#F4F1FF">yesterday</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.160;0.190;0.960;0.990;1" dur="12s" repeatCount="indefinite"/><rect x="370" y="138" width="59" height="40" rx="8" fill="#FFFFFF" fill-opacity="0.05" stroke="#2C2350"/><text x="399.5" y="164" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" fill="#F4F1FF">sad</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.200;0.230;0.960;0.990;1" dur="12s" repeatCount="indefinite"/>
+<text x="64" y="232" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="2" fill="#7E76A0">RECOGNISED</text>
+<text x="64" y="262" xml:space="preserve" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#B9B1D6">person: <tspan fill="#BCA7FA">daughter</tspan>   feeling: <tspan fill="#BCA7FA">sad</tspan>   time: <tspan fill="#BCA7FA">yesterday</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.400;0.430;0.960;0.990;1" dur="12s" repeatCount="indefinite"/>
+<rect x="64" y="290" width="560" height="88" rx="14" fill="#241B45" stroke="#2C2350"/>
+<text x="88" y="322" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="2" fill="#FF925C">ONE GENTLE QUESTION</text>
+<text x="88" y="356" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#F4F1FF">What about your daughter?</text>
+</g>
+<path d="M640 230 H664" stroke="#7E76A0" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.220;0.250;0.960;0.990;1" dur="12s" repeatCount="indefinite"/></path>
+<text x="680" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="2" fill="#7E76A0" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.220;0.250;0.960;0.990;1" dur="12s" repeatCount="indefinite"/>UP TO THREE SUGGESTIONS · NONE FORCED</text>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.240;0.270;0.960;0.990;1" dur="12s" repeatCount="indefinite"/>
+<rect x="680" y="120" width="536" height="60" rx="12" fill="#FFFFFF" fill-opacity="0.04" stroke="#2C2350"/>
+<circle cx="706" cy="150" r="9" fill="none" stroke="#7E76A0" stroke-width="2"/>
+<text x="728" y="156" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#F4F1FF">I felt sad about my daughter yesterday.</text>
+<text x="1196" y="155" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.5" fill="#7E76A0">YOUR WORDS</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.300;0.330;0.960;0.990;1" dur="12s" repeatCount="indefinite"/>
+<rect x="680" y="194" width="536" height="60" rx="12" fill="#FFFFFF" fill-opacity="0.04" stroke="#2C2350"/>
+<circle cx="706" cy="224" r="9" fill="none" stroke="#7E76A0" stroke-width="2"/>
+<text x="728" y="230" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#F4F1FF">I felt sad yesterday.</text>
+<text x="1196" y="229" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.5" fill="#7E76A0">YOUR WORDS</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.360;0.390;0.960;0.990;1" dur="12s" repeatCount="indefinite"/>
+<rect x="680" y="268" width="536" height="60" rx="12" fill="#FFFFFF" fill-opacity="0.04" stroke="#2C2350"/><rect x="680" y="268" width="536" height="60" rx="12" fill="#FF925C" fill-opacity="0.1" stroke="#FF925C" stroke-width="1.6" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.580;0.610;0.960;0.990;1" dur="12s" repeatCount="indefinite"/></rect>
+<circle cx="706" cy="298" r="9" fill="none" stroke="#7E76A0" stroke-width="2"/><circle cx="706" cy="298" r="4.5" fill="#FF925C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.580;0.610;0.960;0.990;1" dur="12s" repeatCount="indefinite"/></circle>
+<text x="728" y="304" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#F4F1FF">I missed my daughter yesterday.</text>
+<text x="1196" y="303" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.5" fill="#7E76A0">POSSIBLE MEANING</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.700;0.730;0.960;0.990;1" dur="12s" repeatCount="indefinite"/>
+<rect x="680" y="350" width="268" height="44" rx="10" fill="#FF925C"/>
+<text x="814" y="378" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" letter-spacing="1.5" fill="#0E0A1C">CONFIRMED · SPOKEN ALOUD</text>
+<g transform="translate(972 372)" stroke="#FF925C" stroke-width="2.4" fill="none" stroke-linecap="round">
+<path d="M0 -6h5l7-6v24l-7-6H0z" stroke-linejoin="round"/>
+<path d="M17 -4a7 7 0 0 1 0 10"><animate attributeName="opacity" values="0.2;1;0.2" dur="1s" repeatCount="indefinite"/></path>
+<path d="M21 -9a13 13 0 0 1 0 20"><animate attributeName="opacity" values="0.2;1;0.2" dur="1s" begin="0.3s" repeatCount="indefinite"/></path>
+</g></g>
+<text x="40" y="424" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" letter-spacing="0.5" fill="#7E76A0">Example taken from the engine's test suite. Rule-based, offline. The person always makes the final choice.</text>
+
+<rect x="0.5" y="0.5" width="1279" height="449" rx="23.5" fill="none" stroke="#2C2350"/>
+</svg>

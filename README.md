@@ -1,146 +1,129 @@
-# FoundationSpeech-Aphasia
+<div align="center">
 
-> When words are hard to find, connection should never be lost.
+<img src="docs/readme/hero.svg" alt="FoundationSpeech: when words are hard to find, connection should never be lost" width="100%">
 
-FoundationSpeech is a voice-first communication companion for people living with aphasia, in **Tamil and English (India)**. A person speaks in their own way, sees exactly what was recognised, chooses from a few possible meanings (or writes their own), and shares a message only after they confirm it.
+<br>
 
-Everything runs on your own machine or server: speech recognition (Whisper), the IntentBridge meaning engine and text-to-speech. **No third-party AI service and no API key is used.**
+<img alt="Offline" src="https://img.shields.io/badge/runs-100%25%20offline-8659E8?style=for-the-badge&labelColor=1B1235">
+<img alt="Languages" src="https://img.shields.io/badge/languages-தமிழ்%20%2B%20English-FF925C?style=for-the-badge&labelColor=1B1235">
+<img alt="No cloud AI" src="https://img.shields.io/badge/cloud%20AI-none-BCA7FA?style=for-the-badge&labelColor=1B1235">
+<img alt="Tests" src="https://img.shields.io/badge/backend%20tests-157-3FB950?style=for-the-badge&labelColor=1B1235">
 
-Built for the **Scaler × Wispr Flow — India Runs on Voice** hackathon (Round 2: working prototype).
+<br><br>
 
-It is a communication aid. It does not diagnose, assess or treat aphasia.
+<img alt="React" src="https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB">
+<img alt="Vite" src="https://img.shields.io/badge/Vite_7-646CFF?style=flat-square&logo=vite&logoColor=white">
+<img alt="Tailwind" src="https://img.shields.io/badge/Tailwind_3-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8">
+<img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white">
+<img alt="Python" src="https://img.shields.io/badge/Python_3.12-3776AB?style=flat-square&logo=python&logoColor=white">
+<img alt="Whisper" src="https://img.shields.io/badge/faster--whisper-CTranslate2-111111?style=flat-square">
+<img alt="Docker" src="https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white">
 
----
+<br><br>
 
-## The problem
+**A voice-first communication companion for people living with aphasia, in Tamil and English.**
+<br>
+Speak in your own way. See exactly what was heard. Choose what you meant. Nothing is spoken until you confirm it.
 
-Aphasia affects how words are found, formed and understood, usually after a stroke. It does not take away intelligence. People often know exactly what they want to say, but the sentence arrives in fragments ("I… daughter… yesterday… sad."), at a pace everyday conversation does not wait for. Families and caregivers end up guessing.
+<br>
 
-## Who it is for
+[**Quick start**](#-quick-start) · [**How it works**](#-how-it-works) · [**IntentBridge**](#-intentbridge) · [**Evidence**](#-evidence) · [**Architecture**](#-architecture) · [**API**](#-api)
 
-- **Primary users:** stroke survivors living with aphasia.
-- **Secondary users:** family members and caregivers, the people on the other side of the conversation.
-- **Distribution:** speech-language therapists, rehabilitation centres and hospitals.
-- **Initial geography:** Tamil Nadu, which is why Tamil is a first-class language from day one.
+<sub>Built for the <b>Scaler × Wispr Flow · India Runs on Voice</b> hackathon. A communication aid: it does not diagnose, assess or treat aphasia.</sub>
 
-For national context, an Indian Academy of Neurology expert group report estimates roughly two million people in India live with aphasia. That is an approximate figure, not an exact count, and it is not the number of people this project can reach. We propose a pilot with 30–50 people with aphasia and their communication partners before claiming any outcome.
+</div>
 
-## The solution
+<img src="docs/readme/divider.svg" width="100%" alt="">
 
-FoundationSpeech keeps the person in control at every step:
+## 💬 Why this exists
 
-1. **Speak** — capture natural speech, even when it is incomplete.
-2. **Understand** — IntentBridge offers up to three possible messages and, when meaning is unclear, asks one simple question. The original words always stay visible.
-3. **Connect** — the person selects, edits or rejects a suggestion, confirms it explicitly, and only then is it spoken aloud.
+Aphasia changes how words are found, formed and understood, usually after a stroke. It does not take away intelligence. People often know exactly what they want to say, but the sentence arrives in fragments, at a pace everyday conversation does not wait for:
 
-Suggestions never invent feelings or intentions, and nothing is spoken or sent until the person confirms it.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-## What is in the app
+**What the person says**
 
-**Landing page (`/`)** — the product story: mission, the Speak → Understand → Connect journey, an interactive IntentBridge demonstration, capabilities, the technology pipeline with honest implementation status, and accessibility and impact. Dark by default, with a light theme.
+> *“I… daughter… yesterday… sad.”*
 
-**Communication app (`/app`)**
+Families and caregivers end up guessing.
 
-| Screen | What it does |
+</td>
+<td width="50%" valign="top">
+
+**What FoundationSpeech helps them share**
+
+> *“I missed my daughter yesterday.”*
+
+Chosen and confirmed by the person, then spoken aloud.
+
+</td>
+</tr>
+</table>
+
+An Indian Academy of Neurology expert group report estimates roughly two million people in India live with aphasia. That is an approximate figure, not a count of people this project can reach. We start in **Tamil Nadu**, which is why Tamil is a first-class language from day one.
+
+| Who | Role |
 |---|---|
-| Home | Start speaking, quick paths to every tool, recent messages and saved phrases |
-| Voice Studio | Microphone capture with a live waveform drawn from the real audio signal; local Whisper transcription with Tamil or English chosen; edit the words before going further |
-| IntentBridge | Heard → Clarify → Meanings → Confirm → Spoken. Shows which words were recognised; select, edit, reject, answer up to two short questions, use your own words, or write the message yourself |
-| Feelings | Ten feelings, a strength, and optional words ("about my family") |
-| Pictures | Core words plus Family, Food, Activities, Places, Feelings and Everyday Needs, joined into a sentence |
-| Conversations | Practice partner or an in-person conversation; text-to-speech for every message; the partner can speak (local Whisper) or type their reply |
-| My Expressions | Personal phrases in six groups, with add, edit, delete (with undo) and speak |
+| 🧑‍🦳 **Stroke survivors living with aphasia** | Primary users |
+| 👨‍👩‍👧 **Family members and caregivers** | The other side of every conversation |
+| 🏥 **Speech-language therapists, rehab centres, hospitals** | How it reaches people |
 
-Settings: **Tamil / English** (தமிழ் / English), dark/light theme, larger text, calm motion. Preferences, saved phrases and recent messages are stored in the browser (`localStorage`).
+<img src="docs/readme/stats.svg" width="100%" alt="7.2% Tamil character error, 3.0% English word error, 57 of 60 IntentBridge cases correct on first run, zero cloud AI services">
 
-## Tamil and English
+<img src="docs/readme/divider.svg" width="100%" alt="">
 
-The MVP supports exactly two languages: Tamil (`ta-IN`) and Indian English (`en-IN`). The language switch is in the sidebar (Settings on mobile) and is remembered.
+## 🧭 How it works
 
-| Capability | Tamil status | How it works |
-|---|---|---|
-| Language selection | Implemented, tested in the browser | Switch any time; defaults to Tamil when the browser language is Tamil |
-| Interface labels and navigation | Implemented, tested in the browser | Every app screen, status, error and help text. Strings were written for this project and still need review by a native Tamil speaker and an SLT |
-| Tamil script rendering | Implemented, tested | Noto Sans Tamil, `lang="ta"` on the page; layouts checked at 375 px and desktop widths |
-| Transcription (Whisper, local) | Implemented, tested with one speaker’s phone recordings, 50 FLEURS clips and synthetic audio | The selected language is sent to Whisper. See the results below. Not yet tested with a live microphone in this build |
-| Transcript display | Implemented, tested | Tamil script preserved exactly as recognised, never translated |
-| IntentBridge suggestions | Implemented, tested (rule-based engine, see below) | Tamil sentences are written in Tamil, in the person’s register (spoken தண்ணி வேணும் stays spoken). Tamil inflections such as மகள், மகளை, மகளிடம், மகள்கிட்ட are recognised |
-| Clarification question and options | Implemented, tested | In Tamil for Tamil input |
-| Confirmed message | Implemented, tested | The Tamil text is what gets confirmed, saved and spoken |
-| Speech output (TTS) | Implemented, tested on one Windows device | The app picks a voice by the message's script and never reads Tamil with an English voice. If no Tamil voice exists, it says so and keeps the text on screen |
-| Feelings and Pictures | Implemented, tested | Tamil sentences are composed with Tamil grammar (சோகமாகவும் தனிமையாகவும் உணர்கிறேன்; எனக்கு + தண்ணீர் + வேண்டும்) |
-| Expressions and Conversations | Implemented | Tamil starter phrases, quick replies and practice replies |
-| Code-switching (Tamil + English) | Experimental | The engine reads English words inside Tamil speech (doctor, appointment, phone) and answers in Tamil, with a visible "experimental" notice. Whisper itself handles mixed speech poorly (CER ~0.9) |
+<img src="docs/readme/flow.svg" width="100%" alt="Speak, Understand, Ask, Confirm and speak">
 
-**Dedicated Tamil model.** When a Tamil model folder is configured, Tamil speech uses [`vasista22/whisper-tamil-small`](https://huggingface.co/vasista22/whisper-tamil-small), a Whisper small fine-tuned on Tamil by its authors, converted to CTranslate2 int8 (253 MB) and run locally. English keeps the default Whisper model. With automatic detection, clips detected as Tamil are transcribed again with the Tamil model. Benchmarked on 600 clips from 381 speakers of the official Common Voice Tamil 27.0 test split (at most 5 clips per speaker, same decoding settings):
+1. **Speak.** Capture natural speech, even when it is incomplete. Pauses, restarts and single words are all welcome.
+2. **Understand.** IntentBridge keeps the original words visible and offers up to three possible messages.
+3. **Ask.** When the words could mean different things, it asks one simple question instead of guessing.
+4. **Confirm & speak.** The person selects, edits or rejects a suggestion, confirms it, and only then is it spoken aloud.
 
-| Model | CER | WER | Per-speaker mean CER | Real-time factor (CPU) |
-|---|---|---|---|---|
-| Whisper `small` | 0.202 | 0.702 | 0.219 | 1.08 |
-| `vasista22/whisper-tamil-small` | **0.072** | **0.356** | **0.077** | 0.99 |
+> [!IMPORTANT]
+> Suggestions never invent feelings or intentions. Every suggestion says what it is based on, and nothing is spoken or sent until the person confirms it.
 
-On the twelve Tamil recordings below it kept spoken forms that `small` rewrote: பாக்கணும், போன்ல சார்ஜ் இல்ல, இங்க. A small LoRA fine-tuning experiment on Common Voice did not improve it on the dev set, so the model is used as published. Data preparation, the benchmark, the training pipeline and reproducible commands are in [ml/README.md](ml/README.md). Common Voice is read speech, and none of this was tested on aphasic speech.
+<img src="docs/readme/divider.svg" width="100%" alt="">
 
-The tables that follow were measured earlier with the stock models only.
+## 🌉 IntentBridge
 
-**Whisper Tamil results: real recordings.** Fourteen phone recordings of a human speaker (`.m4a`, 3–12 s each), read from [a recording sheet](recordings/sentences.txt): three formal Tamil sentences, four everyday or Chennai-style sentences, two Tamil–English mixes, three fragmented sentences with long pauses (aphasia-style), and two English lines. The recordings themselves are kept out of git. Character error rate (CER) with the language set by the app, CPU `int8`:
+<img src="docs/readme/intent.svg" width="100%" alt="IntentBridge turns fragments into possible meanings, asks one question, and speaks only the confirmed message">
 
-| Clip group | `small` (default) | `base` |
-|---|---|---|
-| Formal Tamil (3) | 0.05 | 0.12 |
-| Everyday / Chennai Tamil (4) | 0.16 | 0.30 |
-| Fragmented Tamil (3) | 0.10 | 0.37 |
-| Tamil + English mixed (2) | 0.88 | 0.91 |
-| English (2) | 0.00 | 0.12 |
-| Time per clip | ~3–6 s | ~1 s |
-| Automatic detection gave Tamil script | 10 of 12 Tamil clips | 7 of 12 |
+IntentBridge is a **bilingual rule-based engine** written for this project. It runs offline in a few milliseconds. It is not a trained model, it is not aphasia-specific and it is not clinically validated.
 
-What the recordings showed:
+<table>
+<tr>
+<td width="33%" valign="top">
 
-- **`small` is clearly better on real speech** (CER 0.11 on Tamil clips without English, against 0.27 for `base`). `base` made meaning-changing errors: வலி (pain) became வாளி (bucket), and "daughter" became "Doctor".
-- **Colloquial endings are normalised by both models:** வேணும் was written as வேண்டும் every time. பாக்கணும், மெதுவா, தண்ணி and நேத்து survived with `small`; இங்க became இங்கே.
-- **Tamil–English mixing is the weakest area.** English words were rewritten in Tamil script (டாட்டார் அப்பன்மெண்டு), and in one clip Whisper replaced "phone" with the Tamil word கைபேசி and இல்ல with இல்லை. Whisper changed what was said, so the app always shows the words for checking and correction before anything else happens.
-- **Automatic detection failed on the fragmented clips, which is exactly the speech pattern of aphasia.** With `small` it returned Devanagari and Telugu script; with `base`, Japanese. Forcing the chosen language fixed both. This confirms the app's default of sending the selected language.
-- **IntentBridge:** Whisper heard மகளிடம் as மகலிடம்; the engine's Tamil stems still recognise it as மகள் (daughter).
+### 🔎 Analysis
+Tamil-aware tokens that never split a word at a vowel sign. Words are matched against a bilingual vocabulary of people, needs, actions, feelings, body parts and time. Unknown words are listed, not guessed.
 
-**Whisper Tamil results: FLEURS.** 50 clips from the Google FLEURS Tamil dev set (32 female and 18 male clips; formal read sentences, 11 s on average), `small`, language set to Tamil: 48 transcribed, 2 returned "no words recognised". Mean CER 0.23, median 0.19; 7 clips under 0.10. Automatic detection chose Tamil for 44 of 50 clips. About 16 s per clip on this CPU while other work was running.
+</td>
+<td width="33%" valign="top">
 
-An earlier run on seven clips synthesised with the Windows "Microsoft Valluvar" ta-IN voice gave similar conclusions (mean CER 0.17 for `small`, 0.23 for `base`).
+### ✍️ Composition
+Sentence frames with separate English, written-Tamil and spoken-Tamil templates and Tamil sandhi. Each suggestion carries its basis: `your_words`, `your_answer`, `saved_phrase` or `possible_meaning`.
 
-**Still untested:** speakers living with aphasia, conversational speech from many speakers and ages, noisy hospital or home settings, and a live microphone in this build.
+</td>
+<td width="33%" valign="top">
 
-**Text-to-speech.** Only voices installed on the device (`localService`) are used; cloud voices that some browsers list are skipped. On the test machine that meant Microsoft Valluvar (ta-IN) for Tamil and Microsoft David (en-US) for English; no en-IN voice was installed. Playback was confirmed by the utterance's start and end events, not by a listening test. The no-voice fallback was tested by hiding the Tamil voice.
+### ❓ Clarification
+One short question when the meaning is open, at most two per message. An answer becomes a fact for the next turn. “Something else” removes every guess.
 
-## Architecture
+</td>
+</tr>
+</table>
 
-```
-Browser ──► nginx (frontend container, :8080)
-              ├── /        → built React app (Vite)
-              └── /api/*   → FastAPI (backend container, :8000)
-                               ├── /api/transcribe       → PyAV decode → faster-whisper (local weights)
-                               └── /api/intent/suggest   → analysis → rule-based composer → suggestions + one question
-```
+**Tamil grammar it understands.** Case suffixes (-ஐ, -க்கு, -இடம், -கிட்ட, -ல), past tense from verb endings following M. A. Nuhman's *Basic Tamil Grammar*, negatives (-வில்லை, -யல) and polite commands (-உங்க). Spoken markers like வேணும் and நேத்து switch answers to spoken Tamil, so the person's own register is kept.
 
-| Stage | Where | What it is |
-|---|---|---|
-| Capture | Browser (Web Audio, MediaRecorder) | Records audio; the waveform is drawn from the real signal |
-| Transcription | FastAPI, faster-whisper `small`; `vasista22/whisper-tamil-small` for Tamil when configured | Trained speech-recognition models (Whisper), running locally |
-| Interpretation | FastAPI, `app/services/intent` | Bilingual rule-based language processing written for this project. Not a trained model, not aphasia-specific, not clinically validated |
-| Clarification and confirmation | API proposes at most one question at a time; the person confirms in the app | The backend never marks anything as confirmed |
-| Speech output | Browser, device voices only | Text-to-speech installed on the device |
+**Romanised Tamil.** “vanakkam eppadi irukinga”, “enakku thanni venum” and “thalai valikudhu” are matched through a spelling key that folds th/t/d, ee/i, doubled letters and k/g. English words such as “valid” are not misread as வலி (pain).
 
-## IntentBridge engine
-
-The engine lives in `backend/app/services/intent/` and runs without a network connection.
-
-1. **Analysis** (`analysis.py`). Tamil-aware tokens: a Tamil word is never split at a vowel sign. Every token is matched against a bilingual vocabulary (`lexicon.py`) of people, needs, actions, feelings, body parts and time words. Tamil uses exact words plus a few safe prefix stems, at least 3 code points long, so மகளிடம் matches மகள் but கை cannot swallow கண்ணாடி. Words it does not know are listed as unrecognised, not guessed. The output language follows the script the person actually used, so Tamil is never answered in English. Spoken Tamil markers (வேணும், -கிட்ட, நேத்து …) switch the answers to spoken Tamil.
-   - **Everyday phrases.** Multi-word phrases are matched before single words: greetings, "how are you", "I'm fine", thanks, sorry, goodbye, wait, "say that again", "speak slowly", "I don't understand", "I don't know", yes, okay and "my name is …", plus urgent phrases ("I can't breathe", "emergency").
-   - **Romanised Tamil.** Tamil typed or transcribed in Latin letters ("vanakkam eppadi irukinga", "enakku thanni venum", "thalai valikudhu") is matched through a spelling key in `romanised.py`. The key folds the usual variations: th/t/d, ee/i, doubled letters, k/g. Weak, spelling-based matches are only trusted when most of the sentence is romanised Tamil, so an English word such as "valid" is not read as வலி (pain). Romanised input is answered in spoken Tamil script, with one English version alongside.
-   - **Grammar.** Case suffixes (-ஐ, -க்கு, -இடம், -கிட்ட, -ல, -இலிருந்து …) are stripped before lookup. Past tense is read from the verb ending (-த்த்-, -ந்த்-, -ட்-, -இன்- with -ஏன், -ஆன், -அது …), following M. A. Nuhman's *Basic Tamil Grammar*. Negative verb forms (-வில்லை, -யல, -ஆது) and polite commands (-உங்க) are recognised.
-2. **Composition** (`compose.py`). Sentence frames for needs, contact with a person, feelings, pain and simple replies, with separate English, written-Tamil and spoken-Tamil templates and Tamil sandhi (எனக்குத் தண்ணீர், மகளைப் பார்க்க). Each suggestion carries its basis: `your_words`, `your_answer`, `saved_phrase` or `possible_meaning` for a link the person did not say.
-3. **Clarification.** When the words allow clearly different meanings, the engine asks one short question, such as "What about your daughter?" or "Where does it hurt?". It asks at most two per message. An answer becomes a fact for the next turn. "Something else" removes every possible-meaning suggestion. A sentence of three or more words with nothing recognised is offered back as written, so the person can still confirm and speak it. Shorter unrecognised input gets pictures, typing or speaking again.
-
-Examples from the test suite (`backend/tests/test_intent.py`):
+<details>
+<summary><b>Examples from the test suite</b></summary>
+<br>
 
 | Input | Suggestions | Question |
 |---|---|---|
@@ -149,75 +132,221 @@ Examples from the test suite (`backend/tests/test_intent.py`):
 | I want talk mother | I want to talk to my mother. · Please help me call my mother. *(possible)* | How would you like to talk to her? |
 | நான் மகள் நேற்று வருத்தம் | நேற்று நான் என் மகளை நினைத்து வருத்தமாக இருந்தேன். · நேற்று நான் வருத்தமாக இருந்தேன். · நேற்று எனக்கு என் மகளைப் பார்க்க ஏக்கமாக இருந்தது. *(possible)* | உங்க மகளைப் பத்தி என்ன சொல்லணும்? |
 | எனக்கு தண்ணி வேணும் | எனக்குத் தண்ணி வேணும். · தண்ணி கொஞ்சம் குடுங்க. | — |
-| நான் இன்று தனிமையாக உணர்கிறேன் | இன்று நான் தனிமையாக உணர்கிறேன். · கொஞ்ச நேரம் என்னுடன் இருங்கள். *(possible)* | — |
 | Vanakkam, eppadi irukinga? | வணக்கம்! எப்படி இருக்கீங்க? · Hello! How are you? | — |
 | hi amma | வணக்கம் அம்மா! · Hello, Mum! | — |
 | thalai valikudhu | எனக்குத் தலை வலிக்குது. · My head hurts. | — |
-| good morning, I have a headache | Good morning! My head hurts. · Please help me, my head hurts. | — |
 | moochu vida mudiyala | மூச்சு விட முடியல. உடனே உதவி பண்ணுங்க. · I can't breathe properly. Please get help now. | — |
 
-**Limits.** The vocabulary covers about 110 everyday concepts and phrases, not open conversation:
+</details>
 
-- family and carers;
-- needs such as water, food, medicine, toilet, bath, fan, light, TV and a phone charger;
-- feelings, including cold, hot and dizzy;
-- pain and ten body parts;
-- time;
-- social phrases.
+<details>
+<summary><b>Limits</b></summary>
+<br>
 
-Speech outside it gets a gentle question or is offered back as written, never a guess. Romanised Tamil depends on how Whisper spells it; badly garbled romanisation is not recoverable. The Tamil templates were written for this project and need review by native speakers and speech-language therapists.
+The vocabulary covers about 110 everyday concepts and phrases, not open conversation: family and carers; needs such as water, food, medicine, toilet, fan, light, TV and a phone charger; feelings; pain and ten body parts; time; and social phrases. Speech outside it gets a gentle question or is offered back as written, never a guess. The Tamil templates still need review by native speakers and speech-language therapists.
 
-## Technology
+</details>
 
-- **Frontend:** React 19, Vite 7, Tailwind CSS 3, Motion for React
-- **Backend:** Python 3.12, FastAPI, Pydantic, PyAV, faster-whisper (CTranslate2)
-- **Delivery:** Docker Compose, nginx
+<img src="docs/readme/divider.svg" width="100%" alt="">
 
-## Run it
+## 📱 Inside the app
 
-### Requirements
+<table>
+<tr>
+<td width="50%" valign="top">
 
-- Docker with Docker Compose v2
-- About 2 GB of free disk space for the images (plus ~470 MB for the Whisper `small` model, downloaded on first use)
-- No API keys are required
+#### 🎙️ Voice Studio
+A crystal-ball microphone that ripples with the real audio signal. Local Whisper transcription in Tamil or English; edit the words before going further.
 
-### Start
+#### 🌉 IntentBridge
+Heard → Clarify → Meanings → Confirm → Spoken. Select, edit, reject, answer a question, or write the message yourself.
+
+#### 🙂 Feelings
+Ten feelings, a strength, and optional words such as “about my family”.
+
+#### 🧸 Nico
+A friendly mascot with moods. It greets you with “Hi” or “வணக்கம்” and celebrates when a message is found.
+
+</td>
+<td width="50%" valign="top">
+
+#### 🖼️ Pictures
+Core words plus Family, Food, Activities, Places, Feelings and Everyday Needs, joined into a sentence.
+
+#### 🗣️ Conversations
+A practice partner or a real in-person conversation, with speech for every message.
+
+#### ⭐ My Expressions
+Personal phrases in six groups, with add, edit, delete with undo, and speak.
+
+#### ⚙️ Settings
+தமிழ் / English, dark and light theme, larger text and calm motion. Everything is stored in the browser.
+
+</td>
+</tr>
+</table>
+
+The landing page at `/` tells the story with a pinned scroll journey, an interactive IntentBridge demo and a scroll progress bar. The app lives at `/app`.
+
+<img src="docs/readme/divider.svg" width="100%" alt="">
+
+## 📊 Evidence
+
+Every figure was measured on one laptop (Intel Core i7-1260P, CPU only, int8). Full methods are in [docs/EVIDENCE.md](docs/EVIDENCE.md).
+
+> [!NOTE]
+> These are general-speaker benchmarks on read speech. None of them is an aphasia-specific or clinical validation.
+
+| Language | Data | Model | Clips · speakers | CER | WER |
+|---|---|---|---|---|---|
+| Tamil | Common Voice 27.0 test | Whisper small | 600 · 381 | 20.2% | 70.2% |
+| Tamil | Common Voice 27.0 test | **vasista22/whisper-tamil-small** | 600 · 381 | **7.2%** | **35.6%** |
+| English | LibriSpeech test-clean | Whisper base | 1,000 · 40 | 1.6% | 4.5% |
+| English | LibriSpeech test-clean | **Whisper small** | 1,000 · 40 | **1.0%** | **3.0%** |
+
+| IntentBridge, 60 held-out labelled cases | First run |
+|---|---|
+| Correct (status, concepts, top meaning, no misreading) | **57 / 60** |
+| Clarification cases | 5 / 5 |
+| Coverage | 100% |
+
+| Stage | p50 |
+|---|---|
+| Tamil transcription, warm model | 1.88 s |
+| IntentBridge over HTTP | 10.6 ms |
+| Speech start, Tamil voice | 150 ms |
+
+<details>
+<summary><b>Tamil in depth: real recordings, FLEURS and what we learned</b></summary>
+<br>
+
+**Dedicated Tamil model.** Tamil speech uses [`vasista22/whisper-tamil-small`](https://huggingface.co/vasista22/whisper-tamil-small), converted to CTranslate2 int8 (253 MB) and run locally. On twelve phone recordings it kept spoken forms that `small` rewrote: பாக்கணும், போன்ல சார்ஜ் இல்ல, இங்க. A small LoRA fine-tuning experiment did not improve it on dev, so the model is used as published. See [ml/README.md](ml/README.md).
+
+**Real recordings** (one speaker, 14 phone clips, CER with stock models):
+
+| Clip group | `small` | `base` |
+|---|---|---|
+| Formal Tamil (3) | 0.05 | 0.12 |
+| Everyday / Chennai Tamil (4) | 0.16 | 0.30 |
+| Fragmented Tamil (3) | 0.10 | 0.37 |
+| Tamil + English mixed (2) | 0.88 | 0.91 |
+| English (2) | 0.00 | 0.12 |
+
+- `base` made meaning-changing errors: வலி (pain) became வாளி (bucket).
+- Tamil–English mixing is the weakest area, so the app always shows the words for checking first.
+- Automatic language detection failed on fragmented clips, exactly the speech pattern of aphasia. Forcing the chosen language fixed it, which is why the app always sends the selected language.
+
+**FLEURS Tamil dev** (50 clips, `small`): mean CER 0.23, median 0.19.
+
+**Language modes.** Tamil mode always transcribes as Tamil. English mode always transcribes as English; if detection is at least 80% sure the speech is Tamil, the app offers “Transcribe it as Tamil instead” and changes nothing until the person presses it. Auto mode shows the detected language and confidence.
+
+**Text-to-speech.** Only voices installed on the device are used. The app picks a voice by the message's script and never reads Tamil with an English voice.
+
+</details>
+
+<details>
+<summary><b>Still outstanding</b></summary>
+<br>
+
+- Testing with people living with aphasia (we propose a pilot with 30–50 people and their communication partners).
+- A live microphone test with a person speaking.
+- Noisy rooms and conversational speech from many speakers.
+- Review of the Tamil wording by native speakers and speech-language therapists.
+- Indian-accented English accuracy, and an Indian English speech voice.
+
+</details>
+
+<img src="docs/readme/divider.svg" width="100%" alt="">
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    U([🧑 Person]) -->|speaks| B[Browser<br/>React · Web Audio]
+    B -->|:8080| N[nginx<br/>frontend container]
+    N -->|/| S[Built React app]
+    N -->|/api| F[FastAPI<br/>backend container]
+    F --> T[/api/transcribe<br/>PyAV → faster-whisper/]
+    F --> I[/api/intent/suggest<br/>analysis → composer/]
+    T -.local weights.-> W[(Whisper small<br/>vasista22 Tamil)]
+    I --> Q{Clear?}
+    Q -->|no| A[One question]
+    Q -->|yes| G[Up to 3 suggestions]
+    G --> C([✅ Person confirms])
+    C -->|device voice| V[🔊 Spoken aloud]
+
+    classDef warm fill:#FF925C,stroke:#FF925C,color:#0E0A1C
+    classDef purple fill:#241B45,stroke:#8659E8,color:#F4F1FF
+    class C,V warm
+    class B,N,S,F,T,I,W,Q,A,G purple
+```
+
+| Stage | Where | What it is |
+|---|---|---|
+| Capture | Browser (Web Audio, MediaRecorder) | Records audio; the waveform is drawn from the real signal |
+| Transcription | FastAPI, faster-whisper | Whisper `small` for English, `vasista22/whisper-tamil-small` for Tamil, running locally |
+| Interpretation | FastAPI, `app/services/intent` | Bilingual rule-based language processing written for this project |
+| Confirmation | The app | The backend never marks anything as confirmed |
+| Speech output | Browser, device voices only | Text-to-speech installed on the device |
+
+<img src="docs/readme/divider.svg" width="100%" alt="">
+
+## 🚀 Quick start
+
+> [!TIP]
+> All you need is Docker. No API keys, no cloud account.
 
 ```bash
-git clone <this repository>
-cd <repository folder>
+git clone https://github.com/SamPunithaRajD/Scalar-Hackathon.git
+cd Scalar-Hackathon
 docker compose up --build
 ```
 
-Then open:
+| Open | URL |
+|---|---|
+| 🌐 App and landing page | <http://localhost:8080> |
+| 📘 API documentation | <http://localhost:8000/api/docs> |
 
-- App and landing page: <http://localhost:8080>
-- API documentation: <http://localhost:8000/api/docs>
+The first transcription downloads the Whisper model once (about 486 MB) into the `whisper-models` volume. After that it works with no network at all. IntentBridge needs no download. Stop with `docker compose down`, and add `-v` to delete the model too.
 
-The landing page and every communication screen work as soon as the containers start. The first transcription downloads the Whisper model once; it is kept in the `whisper-models` volume and later loads with no network access. IntentBridge needs no download at all.
-
-**Offline operation** was tested by running the backend image with networking disabled (`docker run --network none`) and the cached weights: Tamil and English recordings were transcribed and interpreted. The page fonts come from Google Fonts; offline, the browser falls back to system fonts (Tamil still renders with the system Tamil font).
-
-Stop with `docker compose down` (add `-v` to also delete the downloaded model).
-
-### Local development (without Docker)
+<details>
+<summary><b>Local development without Docker</b></summary>
+<br>
 
 ```bash
-# backend
 cd backend
 python -m venv .venv
-.venv/Scripts/activate        # Windows  (source .venv/bin/activate on macOS/Linux)
+.venv/Scripts/activate
 pip install -r requirements-dev.txt
 uvicorn app.main:app --port 8000
-
-# frontend, in another terminal at the repository root
-npm install
-npm run dev                   # http://localhost:5173, proxies /api to port 8000
 ```
 
-Run the backend tests with `pytest` inside `backend/`.
+In another terminal at the repository root:
 
-## Configuration
+```bash
+npm install
+npm run dev
+```
+
+The dev server runs at <http://localhost:5173> and proxies `/api` to port 8000. On macOS or Linux, activate with `source .venv/bin/activate`. Run the backend tests with `pytest` inside `backend/`.
+
+</details>
+
+<details>
+<summary><b>Tamil model setup</b></summary>
+<br>
+
+```bash
+python ml/export.py --model vasista22/whisper-tamil-small --out models/tamil
+```
+
+Restart the backend. The weights stay out of git. Without the folder, Tamil uses the default model.
+
+</details>
+
+<details>
+<summary><b>Configuration</b></summary>
+<br>
 
 Copy `.env.example` to `.env` to change defaults. Every value is optional.
 
@@ -227,35 +356,44 @@ Copy `.env.example` to `.env` to change defaults. Every value is optional.
 | `FSA_API_PORT` | `8000` | Port for the API |
 | `FSA_WHISPER_ENABLED` | `true` | Turn server transcription on or off |
 | `FSA_WHISPER_MODEL` | `small` | `small` keeps colloquial Tamil far better; `base` is about three times faster |
-| `FSA_WHISPER_ALLOW_DOWNLOAD` | `true` | Download weights once on first use. With `false`, transcription reports unavailable until weights are present |
+| `FSA_WHISPER_ALLOW_DOWNLOAD` | `true` | Download weights once on first use |
 | `FSA_WHISPER_PRELOAD` | `false` | Load the model in the background at startup |
-| `FSA_TAMIL_MODEL_DIR` | `./models/tamil` | CTranslate2 folder of a Tamil Whisper model (see [ml/README.md](ml/README.md)). If it is missing, Tamil uses the default model |
-| `FSA_TAMIL_MODEL_NAME` | *(empty)* | Name reported for that model, e.g. `vasista22/whisper-tamil-small` |
+| `FSA_TAMIL_MODEL_DIR` | `./models/tamil` | CTranslate2 folder of a Tamil Whisper model |
+| `FSA_TAMIL_MODEL_NAME` | *(empty)* | Name reported for that model |
 | `VITE_BACKEND_URL` | *(empty)* | Only when the API is hosted on a different origin |
 
-## Whisper integration
+</details>
 
-- Engine: `faster-whisper` (the Whisper models running on CTranslate2), default model `small`, CPU `int8`.
-- Tamil model (optional): build it once with `python ml/export.py --model vasista22/whisper-tamil-small --out models/tamil` and restart. The weights stay out of git. Without the folder the app runs exactly as before.
-- The model loads lazily on the first transcription; the API starts without it. `/api/config` reports the state: `ready`, `cached`, `download_on_first_use`, `disabled`, `not_installed`, `not_downloaded` or `failed`.
-- Language: Tamil (`ta`) or English (`en`), taken from the person's choice; automatic detection is available but unreliable for short Tamil phrases. When English is chosen but Whisper is at least 80% sure the speech is Tamil, the clip is transcribed as Tamil, so speaking Tamil with the English setting still gives Tamil script.
-- Accepted formats: WEBM, OGG, WAV, MP3, M4A/MP4, FLAC, AAC, up to 25 MB and 120 seconds.
-- Empty, too-short, silent, unreadable and oversized recordings are rejected with a clear message. Voice activity detection and Whisper's own no-speech probability filter out segments without speech.
+<details>
+<summary><b>Troubleshooting</b></summary>
+<br>
 
-**Limitations.** Whisper recognises words; it does not understand what a person means. It often smooths over hesitations and repetitions, and it was not trained on aphasic speech, so accuracy for fragmented speech is unverified. Tamil was evaluated with one speaker’s recordings, 50 FLEURS clips and synthetic audio (see Tamil and English above). On CPU, larger models are slow.
+| Symptom | What to do |
+|---|---|
+| Sidebar says “Service offline” | Check `docker compose ps`. Feelings, Pictures, saved phrases and typing still work |
+| The first transcription is slow | It is downloading the Whisper model. Later requests take a few seconds on CPU |
+| “Whisper unavailable” | See the reason in `/api/config`; meanwhile type, or use Feelings and Pictures |
+| Microphone does not start | Allow microphone access. Browsers only allow it on `localhost` or HTTPS |
+| Port 8080 or 8000 is in use | Set `FSA_WEB_PORT` / `FSA_API_PORT` in `.env` |
 
-## API
+</details>
+
+<img src="docs/readme/divider.svg" width="100%" alt="">
+
+## 🔌 API
 
 All errors use `{"error": {"code": "...", "message": "..."}}`.
 
-| Method | Path | Body | Returns |
-|---|---|---|---|
-| GET | `/api/health` | — | `{status, service, version}` |
-| GET | `/api/config` | — | Transcription status and languages, intent engine, limits, practice phrases |
-| POST | `/api/transcribe` | multipart `file`, optional `language` (`auto`/`en`/`ta`) | `{text, language, language_probability, duration_seconds, engine, model, segments, …}` |
-| POST | `/api/intent/suggest` | `{transcript, language?: "ta-IN" \| "en-IN", context?: {saved_expressions}, answers?: [{question_id, option_id}]}` | See below |
+| Method | Path | Returns |
+|---|---|---|
+| `GET` | `/api/health` | `{status, service, version}` |
+| `GET` | `/api/config` | Transcription status, languages, engine, limits |
+| `POST` | `/api/transcribe` | Multipart `file` and optional `language` (`auto` / `en` / `ta`) → text, language, segments |
+| `POST` | `/api/intent/suggest` | `{transcript, language, context?, answers?}` → suggestions and at most one question |
 
-Example request and response (trimmed `analysis`):
+<details>
+<summary><b>Example IntentBridge request and response</b></summary>
+<br>
 
 ```json
 { "transcript": "நான் மகள் நேற்று வருத்தம்", "language": "ta-IN",
@@ -267,54 +405,66 @@ Example request and response (trimmed `analysis`):
   "mode": "rule_based",
   "engine": "foundationspeech-local",
   "language": "ta-IN",
-  "original_transcript": "நான் மகள் நேற்று வருத்தம்",
-  "normalised_transcript": "நான் மகள் நேற்று வருத்தம்",
   "status": "needs_confirmation",
-  "analysis": { "people": ["daughter"], "feelings": ["sad"], "times": ["yesterday"], "unrecognised": [], "language_mix": "ta", "register": "written" },
+  "analysis": { "people": ["daughter"], "feelings": ["sad"], "times": ["yesterday"], "unrecognised": [] },
   "suggestions": [
-    { "id": "s1-fcae990fde69", "text": "நேற்று நான் என் மகளிடம் பேச விரும்பினேன். நான் வருத்தமாக இருந்தேன்.", "basis": "your_answer", "requires_user_confirmation": true },
-    { "id": "s2-1676b67c8bc5", "text": "நேற்று நான் என் மகளிடம் பேச விரும்பினேன்.", "basis": "your_answer", "requires_user_confirmation": true },
-    { "id": "s3-526aff2b119f", "text": "நேற்று நான் என் மகளை நினைத்து வருத்தமாக இருந்தேன்.", "basis": "your_words", "requires_user_confirmation": true }
+    { "text": "நேற்று நான் என் மகளிடம் பேச விரும்பினேன். நான் வருத்தமாக இருந்தேன்.", "basis": "your_answer", "requires_user_confirmation": true },
+    { "text": "நேற்று நான் என் மகளிடம் பேச விரும்பினேன்.", "basis": "your_answer", "requires_user_confirmation": true },
+    { "text": "நேற்று நான் என் மகளை நினைத்து வருத்தமாக இருந்தேன்.", "basis": "your_words", "requires_user_confirmation": true }
   ],
   "clarification": null,
-  "note_key": "rule_based",
   "confirmed": false,
   "requires_confirmation": true
 }
 ```
 
-`status` is `needs_confirmation`, `needs_clarification` (a question but no suggestion yet) or `no_match` (nothing recognised; the question offers pictures, typing or speaking again).
+`status` is `needs_confirmation`, `needs_clarification` or `no_match`. Audio errors include `EMPTY_AUDIO`, `AUDIO_TOO_SHORT`, `AUDIO_TOO_LONG`, `UNSUPPORTED_AUDIO`, `NO_SPEECH` and `TRANSCRIPTION_UNAVAILABLE`. Accepted formats are WEBM, OGG, WAV, MP3, M4A, FLAC and AAC, up to 25 MB and 120 seconds.
 
-Common error codes: `EMPTY_AUDIO`, `AUDIO_TOO_SHORT`, `AUDIO_TOO_LONG`, `AUDIO_TOO_LARGE`, `UNSUPPORTED_AUDIO`, `UNSUPPORTED_LANGUAGE`, `NO_SPEECH`, `TRANSCRIPTION_UNAVAILABLE`, `TRANSCRIPTION_FAILED`, `INVALID_REQUEST`.
+</details>
 
-## Troubleshooting
+<img src="docs/readme/divider.svg" width="100%" alt="">
 
-| Symptom | What to do |
+## 🛡️ Safeguards
+
+| | |
 |---|---|
-| Sidebar says "Service offline" | Check `docker compose ps`. Feelings, Pictures, saved phrases and typing still work; press *Try to reconnect* once the backend is up |
-| The first server transcription is slow | It is downloading the Whisper model (~470 MB for `small`). Later requests take a few seconds on CPU |
-| "Whisper unavailable" | See the reason in `/api/config`. Without internet on first use, copy the `small` weights into the `whisper-models` volume; meanwhile type, or use Feelings and Pictures |
-| Microphone does not start | Allow microphone access in the browser. Browsers only allow the microphone on `localhost` or HTTPS |
-| Port 8080 or 8000 is in use | Set `FSA_WEB_PORT` / `FSA_API_PORT` in `.env` |
+| ✅ | Nothing is spoken or sent until the person picks a suggestion and confirms it |
+| 🏷️ | Every suggestion says what it is based on |
+| ❓ | The engine asks a question when words allow different meanings |
+| 🌐 | The chosen language is never changed silently |
+| 🔒 | Audio and text stay on your own server; no outside AI service is used |
 
-## Repository layout
+## 🗂️ Repository layout
 
 ```
-├── backend/                FastAPI service
-│   ├── app/                api, config, schemas, services (audio, transcription, intent)
-│   ├── tests/              pytest suite
-│   └── Dockerfile
-├── src/                    React app
-│   ├── landing/            landing page sections
-│   ├── app/                communication app (screens, hooks, state)
-│   ├── lib/                API client, speech, storage
-│   ├── motion/ theme/      motion system and theme
-├── ml/                     Tamil ASR: dataset preparation, benchmark, LoRA training, export
-├── deploy/nginx.conf       static hosting and /api proxy
-├── Dockerfile              frontend image
+├── backend/              FastAPI service: api, schemas, audio, transcription, intent engine
+│   ├── evaluation/       IntentBridge scoring
+│   └── tests/            pytest suite
+├── src/
+│   ├── landing/          landing page sections
+│   ├── app/              communication app: screens, hooks, state, Nico
+│   ├── components/       shared UI, CrystalizedBall, mascot
+│   └── lib/              API client, speech, storage
+├── ml/                   Tamil ASR: datasets, benchmarks, LoRA experiment, export
+├── docs/                 evidence and README artwork
+├── deploy/nginx.conf     static hosting and /api proxy
 └── docker-compose.yml
 ```
 
-## Research background
+## 🔬 Research background
 
-This prototype grows out of the FoundationSpeech-Aphasia research project, which explores speech foundation models (Wav2Vec 2.0, HuBERT, WavLM and the Whisper encoder) for aphasia research. Those representation models live in a separate research backend, are not yet evaluated for this task, and are **not** part of this app. This app uses Whisper only for speech recognition.
+This prototype grows out of the FoundationSpeech-Aphasia research project, which explores speech foundation models (Wav2Vec 2.0, HuBERT, WavLM and the Whisper encoder) for aphasia research. Those models live in a separate research backend and are **not** part of this app. This app uses Whisper only for speech recognition.
+
+<br>
+
+<div align="center">
+
+<img src="docs/readme/divider.svg" width="60%" alt="">
+
+<br>
+
+**When words are hard to find, connection should never be lost.**
+
+<sub>Made in Tamil Nadu for the Scaler × Wispr Flow hackathon</sub>
+
+</div>
