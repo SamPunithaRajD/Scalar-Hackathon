@@ -2,7 +2,7 @@ import re
 from dataclasses import dataclass, field
 
 from app.services.intent.lexicon import (
-    CASE_SUFFIXES, EN_PAST, ENTRIES, NAME_PATTERNS, PHRASES, ROM_PAST_ENDING, ROM_STOPWORDS, SPOKEN_MARKERS,
+    CASE_SUFFIXES, EN_COMMON, EN_PAST, ENTRIES, NAME_PATTERNS, NEEDS, PHRASES, ROM_PAST_ENDING, ROM_STOPWORDS, SPOKEN_MARKERS,
     SPOKEN_SUFFIXES, STOPWORDS, TA_PAST_ENDING, TA_PAST_STEMS, Entry,
 )
 from app.services.intent.romanised import close, skeleton
@@ -19,7 +19,9 @@ ACHES = {
 TOKEN = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?|[஀-௿]+")
 TAMIL = re.compile(r"[஀-௿]")
 FLAGS = ("want", "negation", "feel", "polite")
-SHOWN = ("person", "action", "need", "feeling", "body", "time", "social", "urgent")
+SHOWN = ("person", "action", "need", "feeling", "body", "time", "social", "urgent", "ask", "request")
+WHERE = {"where", "where's", "wheres", "enga", "engae", "enge", "yenga", "எங்க", "எங்கே", "எங்கே?"}
+BARE_TIME = {"time", "please", "now", "the", "what", "what's", "whats", "is", "it", "tell", "me", "sir", "madam", "ma'am"}
 
 _EXACT: dict[str, tuple[Entry, str]] = {}
 _PREFIXES: list[tuple[str, Entry, str]] = []
@@ -46,7 +48,7 @@ _RAW_WORDS = {pattern.rstrip("*") for entry in ENTRIES for pattern in entry.rom}
 
 
 def _known_word(token: str) -> bool:
-    return token in _EXACT or any(token == word or (len(word) >= 4 and token.startswith(word)) for word in _RAW_WORDS)
+    return token in _EXACT or token in EN_COMMON or any(token == word or (len(word) >= 4 and token.startswith(word)) for word in _RAW_WORDS)
 
 
 @dataclass(frozen=True)
@@ -155,7 +157,7 @@ def lookup(token: str) -> tuple[Entry, str | None, str] | None:
         found, script = _tamil(token), "ta"
     elif token in _EXACT:
         found, script = _EXACT[token], "en"
-    elif token in STOPWORDS or skeleton(token) in _ROM_STOP:
+    elif token in STOPWORDS or token in EN_COMMON or skeleton(token) in _ROM_STOP:
         return None
     else:
         found = _romanised(token)
@@ -241,7 +243,7 @@ def analyse(transcript: str, requested: str | None = None) -> Analysis:
         found = lookup(token)
         if TAMIL.match(token):
             scripts.append("ta")
-        elif found and found[2] == "en" or token in STOPWORDS:
+        elif found and found[2] == "en" or token in STOPWORDS or token in EN_COMMON:
             scripts.append("en")
         elif found or skeleton(token) in _ROM_STOP:
             scripts.append("rom")
@@ -311,6 +313,16 @@ def analyse(transcript: str, requested: str | None = None) -> Analysis:
         result.add("polite", "please", "help")
     if result.has("social", "not_well") and result.has("negation"):
         result.remove("negation", "no")
+    if result.has("pain") and not result.has("body") and "back" in tokens:
+        result.add("body", "back", "back")
+    where = [index for index, token in enumerate(tokens) if token in WHERE and index not in used]
+    if where and not result.has("ask") and (result.has("person") or any(NEEDS.get(key, {}).get("type") == "thing" or key == "toilet" for key in result.keys("need"))):
+        result.add("ask", "where", tokens[where[0]])
+    if "time" in tokens and set(tokens) <= BARE_TIME:
+        result.add("ask", "time", "time")
+        result.remove("polite", "please")
+        result.remove("time", "now")
+        result.unknown = [token for token in result.unknown if token != "time"]
     return result
 
 
@@ -327,6 +339,8 @@ def summary(analysis: Analysis) -> dict:
         "times": grouped["time"],
         "social": grouped["social"],
         "urgent": grouped["urgent"],
+        "questions": grouped["ask"],
+        "requests": grouped["request"],
         "negated": analysis.has("negation"),
         "past": analysis.past,
         "language_mix": analysis.mix,

@@ -87,7 +87,7 @@ Sixty labelled cases were written before the scorer was run. They cover:
 
 **Two older probe lists**, 77 everyday phrases and 79 harder phrases, were written while the engine was being built. They count only whether an answer came back (0 of 77 and 0 of 79 unanswered now). They are a coverage check, not a correctness score.
 
-**Contract tests** check that every suggestion requires confirmation and that the server never marks a message confirmed. The 157 backend tests include these, and the 60 labelled cases.
+**Contract tests** check that every suggestion requires confirmation and that the server never marks a message confirmed. The 201 backend tests include these, and the 60 labelled cases.
 
 ## Latency by stage
 

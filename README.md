@@ -7,7 +7,7 @@
 <img alt="Offline" src="https://img.shields.io/badge/runs-100%25%20offline-8659E8?style=for-the-badge&labelColor=1B1235">
 <img alt="Languages" src="https://img.shields.io/badge/languages-தமிழ்%20%2B%20English-FF925C?style=for-the-badge&labelColor=1B1235">
 <img alt="No cloud AI" src="https://img.shields.io/badge/cloud%20AI-none-BCA7FA?style=for-the-badge&labelColor=1B1235">
-<img alt="Tests" src="https://img.shields.io/badge/backend%20tests-157-3FB950?style=for-the-badge&labelColor=1B1235">
+<img alt="Tests" src="https://img.shields.io/badge/backend%20tests-201-3FB950?style=for-the-badge&labelColor=1B1235">
 
 <br><br>
 
@@ -143,7 +143,7 @@ One short question when the meaning is open, at most two per message. An answer 
 <summary><b>Limits</b></summary>
 <br>
 
-The vocabulary covers about 110 everyday concepts and phrases, not open conversation: family and carers; needs such as water, food, medicine, toilet, fan, light, TV and a phone charger; feelings; pain and ten body parts; time; and social phrases. Speech outside it gets a gentle question or is offered back as written, never a guess. The Tamil templates still need review by native speakers and speech-language therapists.
+The vocabulary covers about 130 everyday concepts and phrases, not open conversation: family and carers; needs such as water, food, medicine, toilet, pillow, fan, light, TV and a phone charger; feelings; pain and ten body parts; time; questions about the time, the day, meals, medicine, appointments and going home; "where is my …"; requests for the window, door, music, AC, TV channel and volume; and social phrases. Speech outside it gets a gentle question or is offered back as written, never a guess. The Tamil templates still need review by native speakers and speech-language therapists.
 
 </details>
 

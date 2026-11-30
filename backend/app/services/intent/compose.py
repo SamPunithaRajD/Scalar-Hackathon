@@ -109,12 +109,46 @@ SOCIAL = {
     "love": {"en": ("I love you.",), "w": ("நான் உன்னை நேசிக்கிறேன்.",), "s": ("உன்ன ரொம்ப பிடிக்கும்.",)},
     "yes": {"en": ("Yes.", "Yes, please."), "w": ("ஆம்.", "ஆம், தயவுசெய்து."), "s": ("ஆமா.", "ஆமாங்க.")},
     "ok": {"en": ("Okay.", "Okay, thank you."), "w": ("சரி.", "சரி, நன்றி."), "s": ("சரி.", "சரிங்க, நன்றி.")},
+    "good_afternoon": {"en": ("Good afternoon!", "Good afternoon, how are you?"), "w": ("மதிய வணக்கம்!", "மதிய வணக்கம், எப்படி இருக்கிறீர்கள்?"), "s": ("மதிய வணக்கம்!", "மதிய வணக்கம், எப்படி இருக்கீங்க?")},
+    "good_evening": {"en": ("Good evening!", "Good evening, how are you?"), "w": ("மாலை வணக்கம்!", "மாலை வணக்கம், எப்படி இருக்கிறீர்கள்?"), "s": ("மாலை வணக்கம்!", "மாலை வணக்கம், எப்படி இருக்கீங்க?")},
+    "cant_sleep": {"en": ("I can't sleep.", "I'm having trouble sleeping."), "w": ("எனக்குத் தூக்கம் வரவில்லை.", "என்னால் தூங்க முடியவில்லை."), "s": ("தூக்கம் வரல.", "தூங்கவே முடியல.")},
+    "where_am_i": {"en": ("Where am I?", "What is this place?"), "w": ("நான் எங்கே இருக்கிறேன்?", "இது எந்த இடம்?"), "s": ("நான் எங்க இருக்கேன்?", "இது எந்த இடம்?")},
+    "what_happened": {"en": ("What happened?", "Can you tell me what happened?"), "w": ("என்ன நடந்தது?", "என்ன நடந்தது என்று சொல்லுங்கள்."), "s": ("என்ன ஆச்சு?", "என்ன நடந்துச்சுன்னு சொல்லுங்க.")},
+    "bored": {"en": ("I'm bored.", "Can we do something together?"), "w": ("எனக்குச் சலிப்பாக இருக்கிறது.", "நாம் ஏதாவது சேர்ந்து செய்யலாமா?"), "s": ("போர் அடிக்குது.", "ஏதாவது சேர்ந்து பண்ணலாமா?")},
+    "enough": {"en": ("That's enough, thank you.", "No more, please."), "w": ("போதும், நன்றி.", "இனி வேண்டாம்."), "s": ("போதும், நன்றி.", "இனிமே வேணாம்.")},
+    "stop": {"en": ("Please stop.", "Please stop, I need a moment."), "w": ("தயவுசெய்து நிறுத்துங்கள்.", "நிறுத்துங்கள், எனக்குக் கொஞ்சம் நேரம் வேண்டும்."), "s": ("நிறுத்துங்க.", "கொஞ்சம் நிறுத்துங்க, ஒரு நிமிஷம்.")},
 }
 
-OPENERS = {"greeting", "good_morning", "how_are_you", "thanks", "sorry", "my_name"}
+OPENERS = {"greeting", "good_morning", "good_afternoon", "good_evening", "how_are_you", "thanks", "sorry", "my_name"}
+
+ASK = {
+    "time": {"en": ("What time is it now?", "Could you tell me the time, please?"), "w": ("இப்போது மணி என்ன?", "நேரம் என்ன என்று சொல்லுங்கள்."), "s": ("இப்போ மணி என்ன?", "மணி எவ்வளவு ஆச்சு?")},
+    "day": {"en": ("What day is it today?", "What is today's date?"), "w": ("இன்று என்ன கிழமை?", "இன்று என்ன தேதி?"), "s": ("இன்னைக்கு என்ன கிழமை?", "இன்னைக்கு என்ன தேதி?")},
+    "medicine_time": {"en": ("When should I take my medicine?", "Is it time for my medicine?"), "w": ("நான் எப்போது மருந்து சாப்பிட வேண்டும்?", "மருந்து சாப்பிடும் நேரம் ஆகிவிட்டதா?"), "s": ("மருந்து எப்போ சாப்பிடணும்?", "மருந்து சாப்பிடுற நேரம் ஆச்சா?")},
+    "meal_time": {"en": ("When is the food coming?", "What time do we eat?"), "w": ("சாப்பாடு எப்போது வரும்?", "எத்தனை மணிக்குச் சாப்பிடுவோம்?"), "s": ("சாப்பாடு எப்போ வரும்?", "எத்தனை மணிக்கு சாப்பாடு?")},
+    "appointment": {"en": ("When is my appointment?", "When will the doctor see me?"), "w": ("என் அப்பாயின்ட்மென்ட் எப்போது?", "டாக்டர் என்னை எப்போது பார்ப்பார்?"), "s": ("என் அப்பாயின்ட்மென்ட் எப்போ?", "டாக்டர் எப்போ பாப்பாங்க?")},
+    "go_home": {"en": ("When can I go home?", "Can I go home today?"), "w": ("நான் எப்போது வீட்டுக்குப் போகலாம்?", "இன்று வீட்டுக்குப் போகலாமா?"), "s": ("எப்போ வீட்டுக்குப் போகலாம்?", "இன்னைக்கு வீட்டுக்குப் போகலாமா?")},
+    "menu": {"en": ("What is for lunch today?", "What are we eating today?"), "w": ("இன்று சாப்பாட்டுக்கு என்ன?", "இன்று என்ன சமையல்?"), "s": ("இன்னைக்கு சாப்பாட்டுக்கு என்ன?", "இன்னைக்கு என்ன சமையல்?")},
+    "weather": {"en": ("What is the weather like outside?", "Is it raining?"), "w": ("வெளியே வானிலை எப்படி இருக்கிறது?", "மழை பெய்கிறதா?"), "s": ("வெளிய வானிலை எப்படி இருக்கு?", "மழை பெய்யுதா?")},
+    "open_window": {"en": ("Could you open the window, please?", "I'd like some fresh air."), "w": ("தயவுசெய்து ஜன்னலைத் திறங்கள்.", "எனக்குக் கொஞ்சம் காற்று வேண்டும்."), "s": ("ஜன்னலைத் திறங்க.", "கொஞ்சம் காத்து வேணும்.")},
+    "close_window": {"en": ("Could you close the window, please?", "It's too cold with the window open."), "w": ("தயவுசெய்து ஜன்னலை மூடுங்கள்.", "ஜன்னல் திறந்திருப்பதால் குளிராக இருக்கிறது."), "s": ("ஜன்னலை மூடுங்க.", "ஜன்னல் திறந்திருக்கு, குளிருது.")},
+    "open_door": {"en": ("Could you open the door, please?", "Please leave the door open."), "w": ("தயவுசெய்து கதவைத் திறங்கள்.", "கதவைத் திறந்தே வையுங்கள்."), "s": ("கதவைத் திறங்க.", "கதவைத் திறந்தே வைங்க.")},
+    "close_door": {"en": ("Could you close the door, please?", "I'd like some privacy, please."), "w": ("தயவுசெய்து கதவை மூடுங்கள்.", "எனக்குக் கொஞ்சம் தனிமை வேண்டும்."), "s": ("கதவை மூடுங்க.", "கொஞ்சம் தனியா இருக்கணும்.")},
+    "music": {"en": ("Could you put on some music, please?", "I'd like to listen to songs."), "w": ("தயவுசெய்து பாட்டு போடுங்கள்.", "நான் பாடல்கள் கேட்க வேண்டும்."), "s": ("பாட்டு போடுங்க.", "பாட்டு கேக்கணும்.")},
+    "ac_on": {"en": ("Could you switch on the AC, please?", "It's too hot in here."), "w": ("தயவுசெய்து ஏசியைப் போடுங்கள்.", "இங்கே ரொம்பப் புழுக்கமாக இருக்கிறது."), "s": ("ஏசி போடுங்க.", "இங்க ரொம்ப புழுக்கமா இருக்கு.")},
+    "ac_off": {"en": ("Could you switch off the AC, please?", "It's too cold in here."), "w": ("தயவுசெய்து ஏசியை அணையுங்கள்.", "இங்கே ரொம்பக் குளிராக இருக்கிறது."), "s": ("ஏசியை ஆஃப் பண்ணுங்க.", "இங்க ரொம்ப குளிருது.")},
+    "channel": {"en": ("Could you change the channel, please?", "I'd like to watch something else."), "w": ("தயவுசெய்து சேனலை மாற்றுங்கள்.", "வேறு ஏதாவது பார்க்க வேண்டும்."), "s": ("சேனல் மாத்துங்க.", "வேற ஏதாவது பாக்கணும்.")},
+    "volume_up": {"en": ("Could you turn the volume up, please?", "I can't hear it properly."), "w": ("தயவுசெய்து சத்தத்தைக் கூட்டுங்கள்.", "எனக்குச் சரியாகக் கேட்கவில்லை."), "s": ("சவுண்ட் கொஞ்சம் கூட்டுங்க.", "சரியா கேக்கல.")},
+    "volume_down": {"en": ("Could you turn the volume down, please?", "It's too loud for me."), "w": ("தயவுசெய்து சத்தத்தைக் குறையுங்கள்.", "சத்தம் அதிகமாக இருக்கிறது."), "s": ("சவுண்ட் கொஞ்சம் குறைங்க.", "ரொம்ப சத்தமா இருக்கு.")},
+    "get_up": {"en": ("Please help me get up.", "Could you help me sit up?"), "w": ("எழுந்திருக்க உதவுங்கள்.", "உட்கார உதவுங்கள்."), "s": ("எழுந்திருக்க உதவி பண்ணுங்க.", "உக்கார உதவி பண்ணுங்க.")},
+    "brush_teeth": {"en": ("I'd like to brush my teeth.", "Could you help me brush my teeth?"), "w": ("நான் பல் தேய்க்க வேண்டும்.", "பல் தேய்க்க உதவுங்கள்."), "s": ("பல் தேய்க்கணும்.", "பல் தேய்க்க உதவி பண்ணுங்க.")},
+}
+
+WHERE_TOILET = {"en": ("Where is the toilet?", "I need to go to the toilet."), "w": ("கழிப்பறை எங்கே?", "நான் பாத்ரூம் போக வேண்டும்."), "s": ("பாத்ரூம் எங்க?", "பாத்ரூம் போகணும்.")}
 
 URGENT = {
     "breath": {"en": ("I can't breathe properly. Please get help now.", "Please call an ambulance."), "w": ("எனக்கு மூச்சு விட முடியவில்லை. உடனே உதவுங்கள்.", "தயவுசெய்து ஆம்புலன்ஸைக் கூப்பிடுங்கள்."), "s": ("மூச்சு விட முடியல. உடனே உதவி பண்ணுங்க.", "உடனே ஆம்புலன்ஸ் கூப்பிடுங்க.")},
+    "vomit": {"en": ("I feel like I'm going to vomit.", "Please bring me a basin quickly."), "w": ("எனக்கு வாந்தி வருவது போல இருக்கிறது.", "தயவுசெய்து சீக்கிரம் ஒரு பாத்திரம் கொண்டு வாருங்கள்."), "s": ("வாந்தி வர மாதிரி இருக்கு.", "சீக்கிரம் ஒரு பாத்திரம் கொண்டு வாங்க.")},
     "urgent": {"en": ("Please help me now, it's urgent.", "Please call a doctor now."), "w": ("தயவுசெய்து உடனே உதவுங்கள், அவசரம்.", "உடனே டாக்டரைக் கூப்பிடுங்கள்."), "s": ("உடனே உதவி பண்ணுங்க, அவசரம்.", "உடனே டாக்டரைக் கூப்பிடுங்க.")},
 }
 
@@ -281,6 +315,34 @@ class Composer:
             return VOCATIVE.get(people[0])
         return PEOPLE[people[0]]["nom"]
 
+    def where(self) -> tuple[str, str] | None:
+        needs = [key for key in self.analysis.keys("need") if NEEDS[key]["type"] == "thing" or key == "toilet"]
+        if needs and needs[0] == "toilet":
+            return WHERE_TOILET[self.style]
+        if needs:
+            key = needs[0]
+            data = NEEDS[key]
+            if self.style == "en":
+                name = data.get("where") or data["bare"].removesuffix(" on")
+                if not name.startswith(("my ", "the ")):
+                    name = "the " + name.removeprefix("a ").removeprefix("some ").removeprefix("anything ")
+                return f"Where is {name}?", f"Could you find {name} for me, please?"
+            word = self._need_word(key, data)
+            if self.style == "s":
+                return f"{word} எங்க?", f"{word} கொஞ்சம் தேடிக் குடுங்க."
+            return f"{word} எங்கே?", f"{word} தேடித் தாருங்கள்."
+        people = self.analysis.keys("person")
+        if not people:
+            return None
+        if self.style == "en":
+            data = PEOPLE[people[0]]
+            name = f"my {data['en']}" if data["en_own"] else f"the {data['en']}" if people[0] in ("doctor", "nurse") else data["en"]
+            return f"Where is {name}?", f"Could you call {name}, please?"
+        forms = self.person(people[0])
+        if self.style == "s":
+            return f"{forms['nom']} எங்க?", f"{forms['acc']} கூப்பிடுங்க."
+        return f"{forms['nom']} எங்கே?", f"{forms['acc']} கூப்பிடுங்கள்."
+
     def past_need(self, key: str) -> str | None:
         template = PAST_NEEDS.get(key, {}).get(self.style)
         return self._finish(template.format(t=self._time(skip_now=True))) if template else None
@@ -345,6 +407,17 @@ def interpret(analysis: Analysis, answered: list[str], declined: set[str]) -> Re
         add(first, "your_words")
         add(second, "possible_meaning")
 
+    where = analysis.has("ask", "where")
+    if where:
+        lines = compose.where()
+        if lines:
+            add(lines[0], "your_words")
+            add(lines[1], "possible_meaning")
+    for key in analysis.keys("ask") + analysis.keys("request"):
+        if key in ASK:
+            for line in ASK[key][compose.style]:
+                add(line, "your_words")
+
     if analysis.has("pain"):
         body = next(iter(analysis.keys("body")), None)
         source = basis("body", body) if body else "your_words"
@@ -364,7 +437,7 @@ def interpret(analysis: Analysis, answered: list[str], declined: set[str]) -> Re
                 add(sentence, "your_words")
         if not result.suggestions and analysis.mix != "romanised":
             add(echo(analysis.normalised), "your_words")
-    for key in [] if reported else analysis.keys("need")[:2]:
+    for key in [] if reported or where else analysis.keys("need")[:2]:
         if key == "help" and busy_with_person:
             continue
         if analysis.has("negation"):
@@ -374,7 +447,7 @@ def interpret(analysis: Analysis, answered: list[str], declined: set[str]) -> Re
         for form in forms:
             add(compose.need(key, form), "your_words")
 
-    if people:
+    if people and not where:
         person = people[0]
         actions = analysis.keys("action")
         feelings = analysis.has("feeling")

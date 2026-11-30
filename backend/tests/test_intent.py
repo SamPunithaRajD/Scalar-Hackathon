@@ -311,3 +311,76 @@ def test_plain_english_is_offered_back_without_false_matches(client, transcript,
 def test_phrase_chips_show_the_spoken_words(client):
     body = suggest(client, "Vanakkam, eppadi irukinga?")
     assert [item["word"] for item in body["analysis"]["recognised"]] == ["vanakkam", "eppadi irukinga"]
+
+
+@pytest.mark.parametrize(("transcript", "language", "first"), [
+    ("what time is it", "en-IN", "What time is it now?"),
+    ("time", "en-IN", "What time is it now?"),
+    ("time please", "en-IN", "What time is it now?"),
+    ("tell me the time", "en-IN", "What time is it now?"),
+    ("what day is it today", "en-IN", "What day is it today?"),
+    ("what time is my medicine", "en-IN", "When should I take my medicine?"),
+    ("when is my appointment", "en-IN", "When is my appointment?"),
+    ("when can I go home", "en-IN", "When can I go home?"),
+    ("what is for lunch", "en-IN", "What is for lunch today?"),
+    ("மணி என்ன", "ta-IN", "இப்போது மணி என்ன?"),
+    ("இப்போ மணி என்ன", "ta-IN", "இப்போ மணி என்ன?"),
+    ("இன்னைக்கு என்ன கிழமை", "ta-IN", "இன்னைக்கு என்ன கிழமை?"),
+    ("mani enna", "ta-IN", "இப்போ மணி என்ன?"),
+    ("neram enna aachu", "ta-IN", "இப்போ மணி என்ன?"),
+])
+def test_questions_about_time_and_routine(client, transcript, language, first):
+    body = suggest(client, transcript, language)
+    assert_contract(body)
+    assert texts(body)[0] == first
+
+
+@pytest.mark.parametrize(("transcript", "language", "first"), [
+    ("where is my phone", "en-IN", "Where is my phone?"),
+    ("where is the toilet", "en-IN", "Where is the toilet?"),
+    ("where is my wife", "en-IN", "Where is my wife?"),
+    ("என் போன் எங்க", "ta-IN", "என் போன் எங்க?"),
+])
+def test_where_questions(client, transcript, language, first):
+    body = suggest(client, transcript, language)
+    assert texts(body)[0] == first
+    assert body["clarification"] is None
+
+
+@pytest.mark.parametrize(("transcript", "language", "first"), [
+    ("open the window", "en-IN", "Could you open the window, please?"),
+    ("close the door", "en-IN", "Could you close the door, please?"),
+    ("put on music", "en-IN", "Could you put on some music, please?"),
+    ("increase the volume", "en-IN", "Could you turn the volume up, please?"),
+    ("change the channel", "en-IN", "Could you change the channel, please?"),
+    ("help me get up", "en-IN", "Please help me get up."),
+    ("I want to brush my teeth", "en-IN", "I'd like to brush my teeth."),
+    ("give me a pillow", "en-IN", "I'd like a pillow, please."),
+    ("I can't sleep", "en-IN", "I can't sleep."),
+    ("my back hurts", "en-IN", "My back hurts."),
+    ("I want to vomit", "en-IN", "I feel like I'm going to vomit."),
+    ("good evening", "en-IN", "Good evening!"),
+    ("enough", "en-IN", "That's enough, thank you."),
+    ("ஜன்னலைத் திற", "ta-IN", "தயவுசெய்து ஜன்னலைத் திறங்கள்."),
+    ("பாட்டு போடு", "ta-IN", "தயவுசெய்து பாட்டு போடுங்கள்."),
+    ("வாந்தி வருது", "ta-IN", "வாந்தி வர மாதிரி இருக்கு."),
+    ("போதும்", "ta-IN", "போதும், நன்றி."),
+    ("paattu podunga", "ta-IN", "பாட்டு போடுங்க."),
+])
+def test_everyday_requests(client, transcript, language, first):
+    body = suggest(client, transcript, language)
+    assert_contract(body)
+    assert texts(body)[0] == first
+
+
+@pytest.mark.parametrize("transcript", ["put on music", "I like music", "play some music please", "I need some time", "all the time"])
+def test_english_words_are_not_misheard_as_urgent(client, transcript):
+    body = suggest(client, transcript, "en-IN")
+    assert not body["analysis"]["urgent"]
+    assert "I can't breathe properly. Please get help now." not in texts(body)
+
+
+@pytest.mark.parametrize("transcript", ["I need some time", "all the time", "give me time"])
+def test_time_inside_other_sentences_is_not_a_clock_question(client, transcript):
+    body = suggest(client, transcript, "en-IN")
+    assert "What time is it now?" not in texts(body)
