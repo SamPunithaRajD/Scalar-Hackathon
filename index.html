@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#100C1D" />
+    <script>
+      try {
+        if (localStorage.getItem('foundation.theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#F7F5FC'
+        }
+      } catch {}
+    </script>
+    <meta
+      name="description"
+      content="An intelligent communication companion helping people with aphasia express their thoughts, feelings and experiences."
+    />
+    <title>FoundationSpeech — When words are hard to find, connection should never be lost.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,500;1,9..144,600&family=Noto+Sans+Tamil:wght@400;500;700&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%236D3DCE'/%3E%3Cpath d='M7 17c3-6 5.2-6 8.2 0s5.2 6 8.2 0' fill='none' stroke='%23F7F5FC' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>FoundationSpeech needs JavaScript for the communication tools.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+check,value
+"Test clips, all from official test.tsv",600 (yes)
+Test speakers (max 5 clips each),381
+Test clips also in train or dev,0
+Test speakers also in train or dev,0
+Test sentences in the training or dev subsets,0
+Clips where vasista22 was better,540
+Clips where vasista22 was worse,21
+Ties: both perfect,9
+Ties: identical text with errors,9
+"Ties: different text, same error rate",19
+Ties: both empty,2

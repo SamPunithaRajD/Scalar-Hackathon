@@ -1,0 +1,7 @@
+stage,p50_ms,p95_or_max_ms,note
+"Transcription, Tamil (app API, 12 recordings)",1880,2760,max shown; real-time factor 0.34
+"Transcription, English (app API, 2 recordings)",3450,3520,max shown; includes the Tamil language check
+"IntentBridge (HTTP via nginx, 300 requests)",10.6,30.9,p95 shown
+"IntentBridge (in process, 60 requests)",3.17,26.84,p95 shown
+"Text-to-speech start, Tamil voice",150,,"one measurement, Microsoft Valluvar"
+"Text-to-speech start, English voice",298,,"one measurement, Microsoft David"

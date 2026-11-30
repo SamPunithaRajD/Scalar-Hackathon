@@ -1,0 +1,674 @@
+{
+ "hardware": {
+  "cpu": "Intel Core i7-1260P (4 performance + 8 efficiency cores, 16 threads)",
+  "ram_gb": 16.9,
+  "gpu": "none used (CPU only)",
+  "os": "Windows 11",
+  "inference": "faster-whisper on CTranslate2, int8, CPU"
+ },
+ "models": {
+  "whisper_small": {
+   "source": "Systran/faster-whisper-small",
+   "revision": "536b0662742c02347bc0e980a01041f333bce120"
+  },
+  "whisper_base": {
+   "source": "Systran/faster-whisper-base",
+   "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+  },
+  "vasista22": {
+   "source": "vasista22/whisper-tamil-small",
+   "revision": "ac0d71cd70d4c66aec7126996cd9e56e97e698b7",
+   "conversion": "ctranslate2 4.9.1, int8"
+  },
+  "normaliser": {
+   "source": "openai/whisper-small normalizer.json",
+   "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+  }
+ },
+ "tamil": {
+  "dataset": "Mozilla Common Voice Tamil 27.0, official test split",
+  "test": {
+   "whisper_small": {
+    "clips": 600,
+    "speakers": 381,
+    "cer": 0.2023,
+    "wer": 0.7024,
+    "speaker_macro_cer": 0.2194,
+    "empty_outputs": 2,
+    "audio_seconds": 3586.8,
+    "compute_seconds": 3868.5,
+    "real_time_factor": 1.079,
+    "model_size_mb": null,
+    "settings": {
+     "beam": 5,
+     "language": "ta",
+     "vad_filter": true,
+     "compute_type": "int8",
+     "threads": 4
+    }
+   },
+   "vasista22": {
+    "clips": 600,
+    "speakers": 381,
+    "cer": 0.0718,
+    "wer": 0.3557,
+    "speaker_macro_cer": 0.077,
+    "empty_outputs": 2,
+    "audio_seconds": 3586.8,
+    "compute_seconds": 3562.0,
+    "real_time_factor": 0.993,
+    "model_size_mb": 253.0,
+    "settings": {
+     "beam": 5,
+     "language": "ta",
+     "vad_filter": true,
+     "compute_type": "int8",
+     "threads": 4
+    }
+   }
+  },
+  "dev": {
+   "whisper_small": {
+    "clips": 150,
+    "speakers": 33,
+    "cer": 0.1759,
+    "wer": 0.6388,
+    "speaker_macro_cer": 0.1906,
+    "empty_outputs": 0,
+    "audio_seconds": 833.8,
+    "compute_seconds": 2002.3,
+    "real_time_factor": 2.401,
+    "model_size_mb": null,
+    "settings": {
+     "beam": 5,
+     "language": "ta",
+     "vad_filter": true,
+     "compute_type": "int8",
+     "threads": 4
+    }
+   },
+   "vasista22": {
+    "clips": 150,
+    "speakers": 33,
+    "cer": 0.0531,
+    "wer": 0.296,
+    "speaker_macro_cer": 0.0571,
+    "empty_outputs": 0,
+    "audio_seconds": 833.8,
+    "compute_seconds": 1760.8,
+    "real_time_factor": 2.112,
+    "model_size_mb": 253.0,
+    "settings": {
+     "beam": 5,
+     "language": "ta",
+     "vad_filter": true,
+     "compute_type": "int8",
+     "threads": 4
+    }
+   }
+  },
+  "audit": {
+   "test_subset": {
+    "clips": 600,
+    "speakers": 381,
+    "max_clips_per_speaker": 4,
+    "audio_hours": 1.0,
+    "all_in_official_test_tsv": true,
+    "in_official_train_tsv": 0,
+    "in_official_dev_tsv": 0,
+    "speakers_in_official_train": 0,
+    "speakers_in_official_dev": 0,
+    "speakers_in_training_subset": 0,
+    "sentences_in_training_subset": 0,
+    "sentences_in_dev_subset": 0
+   },
+   "training_runs": [
+    {
+     "run": "lora_vasista22",
+     "train": "D:\\FoundationSpeech-ML\\datasets\\cv_ta_prepared\\train_subset.jsonl",
+     "dev": "D:\\FoundationSpeech-ML\\datasets\\cv_ta_prepared\\dev_subset.jsonl"
+    },
+    {
+     "run": "lora_vasista22_interrupted",
+     "train": "D:\\FoundationSpeech-ML\\datasets\\cv_ta_prepared\\train_subset.jsonl",
+     "dev": "D:\\FoundationSpeech-ML\\datasets\\cv_ta_prepared\\dev_subset.jsonl"
+    }
+   ],
+   "comparison": {
+    "candidate_better": 540,
+    "tied": 39,
+    "candidate_worse": 21
+   },
+   "ties": {
+    "different_text_same_cer": 19,
+    "both_perfect": 9,
+    "identical_text": 9,
+    "both_empty": 2
+   },
+   "software": {
+    "faster_whisper": "1.2.1",
+    "ctranslate2": "4.9.1",
+    "jiwer": null
+   },
+   "benchmark_settings": {
+    "beam": 5,
+    "language": "ta",
+    "vad_filter": true,
+    "compute_type": "int8",
+    "threads": 4
+   }
+  },
+  "fine_tuning": {
+   "interrupted": {
+    "config": {
+     "base": "vasista22/whisper-tamil-small",
+     "generation_config": "openai/whisper-small",
+     "train": "D:\\FoundationSpeech-ML\\datasets\\cv_ta_prepared\\train_subset.jsonl",
+     "dev": "D:\\FoundationSpeech-ML\\datasets\\cv_ta_prepared\\dev_subset.jsonl",
+     "out": "D:\\FoundationSpeech-ML\\runs\\lora_vasista22",
+     "epochs": "1.0",
+     "batch": "8",
+     "accum": "2",
+     "lr": "0.0003",
+     "rank": "16",
+     "warmup": "20",
+     "eval_every": "20",
+     "dev_limit": "60",
+     "max_minutes": "80.0",
+     "threads": "12",
+     "seed": "13"
+    },
+    "trainable_parameters": 3244032,
+    "total_parameters": 244978944,
+    "train_clips": 880,
+    "planned_steps": 55,
+    "log": [
+     {
+      "step": 0,
+      "dev_cer": 0.0318,
+      "minutes": 0
+     },
+     {
+      "step": 20,
+      "train_loss": 0.4181,
+      "dev_cer": 0.0373,
+      "minutes": 16.3
+     }
+    ]
+   },
+   "latest": {
+    "config": {
+     "base": "vasista22/whisper-tamil-small",
+     "generation_config": "openai/whisper-small",
+     "train": "D:\\FoundationSpeech-ML\\datasets\\cv_ta_prepared\\train_subset.jsonl",
+     "dev": "D:\\FoundationSpeech-ML\\datasets\\cv_ta_prepared\\dev_subset.jsonl",
+     "out": "D:\\FoundationSpeech-ML\\runs\\lora_vasista22",
+     "epochs": "1.0",
+     "batch": "8",
+     "accum": "2",
+     "lr": "0.0003",
+     "rank": "16",
+     "warmup": "20",
+     "eval_every": "20",
+     "dev_limit": "60",
+     "max_minutes": "100.0",
+     "threads": "8",
+     "seed": "13"
+    },
+    "trainable_parameters": 3244032,
+    "total_parameters": 244978944,
+    "train_clips": 880,
+    "planned_steps": 55,
+    "log": [
+     {
+      "step": 0,
+      "dev_cer": 0.0318,
+      "minutes": 0
+     },
+     {
+      "step": 20,
+      "train_loss": 0.4181,
+      "dev_cer": 0.0373,
+      "minutes": 19.6
+     }
+    ]
+   }
+  }
+ },
+ "english": {
+  "dataset": "LibriSpeech test-clean (read audiobook English, mostly US speakers), 25 clips per speaker",
+  "whisper_base": {
+   "clips": 1000,
+   "speakers": 40,
+   "cer": 0.0204,
+   "wer": 0.0511,
+   "speaker_macro_cer": 0.0212,
+   "speaker_macro_wer": 0.0531,
+   "whisper_normalised": {
+    "cer": 0.0161,
+    "wer": 0.0446,
+    "speaker_macro_wer": 0.047
+   },
+   "empty_outputs": 0,
+   "audio_seconds": 8029.9,
+   "compute_seconds": 3087.2,
+   "real_time_factor": 0.384,
+   "latency_seconds": {
+    "mean": 3.087,
+    "p50": 2.802,
+    "p95": 6.374
+   },
+   "model_size_mb": 147.9,
+   "settings": {
+    "beam": 5,
+    "language": "en",
+    "vad_filter": true,
+    "compute_type": "int8",
+    "threads": 4
+   }
+  },
+  "whisper_small": {
+   "clips": 1000,
+   "speakers": 40,
+   "cer": 0.0141,
+   "wer": 0.0361,
+   "speaker_macro_cer": 0.0141,
+   "speaker_macro_wer": 0.0371,
+   "whisper_normalised": {
+    "cer": 0.0099,
+    "wer": 0.0297,
+    "speaker_macro_wer": 0.031
+   },
+   "empty_outputs": 0,
+   "audio_seconds": 8029.9,
+   "compute_seconds": 5619.5,
+   "real_time_factor": 0.7,
+   "latency_seconds": {
+    "mean": 5.62,
+    "p50": 4.202,
+    "p95": 12.075
+   },
+   "model_size_mb": 486.2,
+   "settings": {
+    "beam": 5,
+    "language": "en",
+    "vad_filter": true,
+    "compute_type": "int8",
+    "threads": 4
+   }
+  },
+  "indian_english": null,
+  "indian_english_base": null
+ },
+ "language_check": [
+  {
+   "file": "rec_01.m4a",
+   "read_sentence": "எனக்கு என் மகளிடம் பேச வேண்டும்.",
+   "read_language": "ta",
+   "detected": "ta",
+   "probability": 0.779,
+   "top3": [
+    [
+     "ta",
+     0.779
+    ],
+    [
+     "te",
+     0.058
+    ],
+    [
+     "kn",
+     0.037
+    ]
+   ]
+  },
+  {
+   "file": "rec_02.m4a",
+   "read_sentence": "எனக்கு கொஞ்சம் தண்ணீர் வேண்டும்.",
+   "read_language": "ta",
+   "detected": "ta",
+   "probability": 0.821,
+   "top3": [
+    [
+     "ta",
+     0.821
+    ],
+    [
+     "ml",
+     0.16
+    ],
+    [
+     "te",
+     0.009
+    ]
+   ]
+  },
+  {
+   "file": "rec_03.m4a",
+   "read_sentence": "நான் நாளைக்கு மருத்துவரைப் பார்க்க வேண்டும்.",
+   "read_language": "ta",
+   "detected": "ta",
+   "probability": 0.974,
+   "top3": [
+    [
+     "ta",
+     0.974
+    ],
+    [
+     "ml",
+     0.011
+    ],
+    [
+     "te",
+     0.01
+    ]
+   ]
+  },
+  {
+   "file": "rec_04.m4a",
+   "read_sentence": "எனக்கு தண்ணி வேணும்.",
+   "read_language": "ta",
+   "detected": "ta",
+   "probability": 0.882,
+   "top3": [
+    [
+     "ta",
+     0.882
+    ],
+    [
+     "ml",
+     0.046
+    ],
+    [
+     "te",
+     0.025
+    ]
+   ]
+  },
+  {
+   "file": "rec_05.m4a",
+   "read_sentence": "நான் நாளைக்கு டாக்டர பாக்கணும்.",
+   "read_language": "ta",
+   "detected": "ta",
+   "probability": 0.614,
+   "top3": [
+    [
+     "ta",
+     0.614
+    ],
+    [
+     "te",
+     0.193
+    ],
+    [
+     "hi",
+     0.068
+    ]
+   ]
+  },
+  {
+   "file": "rec_06.m4a",
+   "read_sentence": "கொஞ்சம் மெதுவா பேசுங்க.",
+   "read_language": "ta",
+   "detected": "ta",
+   "probability": 0.495,
+   "top3": [
+    [
+     "ta",
+     0.495
+    ],
+    [
+     "zh",
+     0.152
+    ],
+    [
+     "ja",
+     0.109
+    ]
+   ]
+  },
+  {
+   "file": "rec_07.m4a",
+   "read_sentence": "அம்மாவுக்கு போன் பண்ணணும்.",
+   "read_language": "ta",
+   "detected": "ta",
+   "probability": 0.649,
+   "top3": [
+    [
+     "ta",
+     0.649
+    ],
+    [
+     "ja",
+     0.082
+    ],
+    [
+     "ml",
+     0.071
+    ]
+   ]
+  },
+  {
+   "file": "rec_08.m4a",
+   "read_sentence": "எனக்கு நாளைக்கு doctor appointment இருக்கு.",
+   "read_language": "mixed",
+   "detected": "ta",
+   "probability": 0.909,
+   "top3": [
+    [
+     "ta",
+     0.909
+    ],
+    [
+     "ja",
+     0.02
+    ],
+    [
+     "te",
+     0.016
+    ]
+   ]
+  },
+  {
+   "file": "rec_09.m4a",
+   "read_sentence": "என் phone charge இல்ல.",
+   "read_language": "mixed",
+   "detected": "ta",
+   "probability": 0.921,
+   "top3": [
+    [
+     "ta",
+     0.921
+    ],
+    [
+     "ml",
+     0.049
+    ],
+    [
+     "en",
+     0.01
+    ]
+   ]
+  },
+  {
+   "file": "rec_10.m4a",
+   "read_sentence": "மகள்... நேத்து... சோகம்.",
+   "read_language": "ta",
+   "detected": "te",
+   "probability": 0.358,
+   "top3": [
+    [
+     "te",
+     0.358
+    ],
+    [
+     "ta",
+     0.232
+    ],
+    [
+     "sa",
+     0.207
+    ]
+   ]
+  },
+  {
+   "file": "rec_11.m4a",
+   "read_sentence": "தண்ணி... வேணும்... இப்போ.",
+   "read_language": "ta",
+   "detected": "te",
+   "probability": 0.66,
+   "top3": [
+    [
+     "te",
+     0.66
+    ],
+    [
+     "ta",
+     0.174
+    ],
+    [
+     "sa",
+     0.043
+    ]
+   ]
+  },
+  {
+   "file": "rec_12.m4a",
+   "read_sentence": "வலி... இங்க... கை.",
+   "read_language": "ta",
+   "detected": "ta",
+   "probability": 0.335,
+   "top3": [
+    [
+     "ta",
+     0.335
+    ],
+    [
+     "ja",
+     0.093
+    ],
+    [
+     "hi",
+     0.08
+    ]
+   ]
+  },
+  {
+   "file": "rec_13.m4a",
+   "read_sentence": "I want to talk to my daughter.",
+   "read_language": "en",
+   "detected": "bn",
+   "probability": 0.38,
+   "top3": [
+    [
+     "bn",
+     0.38
+    ],
+    [
+     "en",
+     0.262
+    ],
+    [
+     "nn",
+     0.073
+    ]
+   ]
+  },
+  {
+   "file": "rec_14.m4a",
+   "read_sentence": "I... daughter... yesterday... sad.",
+   "read_language": "en",
+   "detected": "en",
+   "probability": 0.849,
+   "top3": [
+    [
+     "en",
+     0.849
+    ],
+    [
+     "hi",
+     0.057
+    ],
+    [
+     "te",
+     0.023
+    ]
+   ]
+  }
+ ],
+ "intent": {
+  "heldout_first_run": {
+   "cases": 60,
+   "coverage": 1.0,
+   "semantic_correctness": 0.95,
+   "clarification_cases": 5,
+   "clarification_correct": 5,
+   "rejection_cases": 3,
+   "rejection_correct": 2,
+   "misreadings": 2,
+   "in_process_ms": {
+    "p50": 10.08,
+    "p95": 74.05
+   },
+   "failures": [
+    {
+     "input": "I need help urgently",
+     "expected": "needs_confirmation",
+     "got": "needs_confirmation",
+     "first": "I need some help, please.",
+     "question": null,
+     "correct": false,
+     "problems": [
+      "missing ['urgent:urgent']",
+      "first suggestion 'I need some help, please.' lacks 'urgent'"
+     ]
+    },
+    {
+     "input": "valid",
+     "expected": "no_match",
+     "got": "needs_confirmation",
+     "first": "எனக்கு வலிக்குது.",
+     "question": "pain:pain",
+     "correct": false,
+     "problems": [
+      "status needs_confirmation != no_match",
+      "misread as ['pain:pain']"
+     ]
+    },
+    {
+     "input": "kaalai la tea venum",
+     "expected": "needs_confirmation",
+     "got": "needs_confirmation",
+     "first": "எனக்கு டீ வேணும்.",
+     "question": null,
+     "correct": false,
+     "problems": [
+      "missing ['time:morning']",
+      "misread as ['body:leg']"
+     ]
+    }
+   ]
+  },
+  "heldout_after_fixes": {
+   "cases": 60,
+   "coverage": 1.0,
+   "semantic_correctness": 1.0,
+   "clarification_cases": 5,
+   "clarification_correct": 5,
+   "rejection_cases": 3,
+   "rejection_correct": 3,
+   "misreadings": 0,
+   "in_process_ms": {
+    "p50": 3.17,
+    "p95": 26.84
+   },
+   "failures": [],
+   "http": {
+    "requests": 300,
+    "p50_ms": 10.6,
+    "p95_ms": 30.9,
+    "max_ms": 358.9
+   }
+  }
+ }
+}

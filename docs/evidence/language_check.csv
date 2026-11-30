@@ -1,0 +1,15 @@
+file,spoken,detected,probability
+rec_01.m4a,Tamil,ta,0.779
+rec_02.m4a,Tamil,ta,0.821
+rec_03.m4a,Tamil,ta,0.974
+rec_04.m4a,Tamil,ta,0.882
+rec_05.m4a,Tamil,ta,0.614
+rec_06.m4a,Tamil,ta,0.495
+rec_07.m4a,Tamil,ta,0.649
+rec_08.m4a,Tamil + English,ta,0.909
+rec_09.m4a,Tamil + English,ta,0.921
+rec_10.m4a,Tamil,te,0.358
+rec_11.m4a,Tamil,te,0.66
+rec_12.m4a,Tamil,ta,0.335
+rec_13.m4a,English,bn,0.38
+rec_14.m4a,English,en,0.849

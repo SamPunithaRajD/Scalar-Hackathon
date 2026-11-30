@@ -1,0 +1,9 @@
+node_modules
+dist
+backend
+.git
+.claude
+.env
+*.log
+README.md
+docker-compose.yml

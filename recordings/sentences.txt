@@ -1,0 +1,28 @@
+FoundationSpeech — Tamil recording sheet
+Save each recording in this folder with the file name shown (any of .m4a, .mp3, .wav, .ogg, .webm works).
+If you say something different from the line, that is fine: put what you actually said in a file with the
+same name ending in .txt (for example rec_03.txt).
+
+Formal Tamil
+rec_01  எனக்கு என் மகளிடம் பேச வேண்டும்.
+rec_02  எனக்கு கொஞ்சம் தண்ணீர் வேண்டும்.
+rec_03  நான் நாளைக்கு மருத்துவரைப் பார்க்க வேண்டும்.
+
+Everyday / Chennai Tamil (say it the way you normally would)
+rec_04  எனக்கு தண்ணி வேணும்.
+rec_05  நான் நாளைக்கு டாக்டர பாக்கணும்.
+rec_06  கொஞ்சம் மெதுவா பேசுங்க.
+rec_07  அம்மாவுக்கு போன் பண்ணணும்.
+
+Tamil + English mixed
+rec_08  எனக்கு நாளைக்கு doctor appointment இருக்கு.
+rec_09  என் phone charge இல்ல.
+
+Fragmented, with pauses (as a person with aphasia might speak: 1–2 seconds between words)
+rec_10  மகள்... நேத்து... சோகம்.
+rec_11  தண்ணி... வேணும்... இப்போ.
+rec_12  வலி... இங்க... கை.
+
+Indian English
+rec_13  I want to talk to my daughter.
+rec_14  I... daughter... yesterday... sad.

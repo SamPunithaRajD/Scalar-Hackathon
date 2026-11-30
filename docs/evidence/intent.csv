@@ -1,0 +1,7 @@
+measure,first_run,after_fixes
+Cases,60,60
+Coverage (answered when an answer was expected),1.0,1.0
+Semantically correct,0.95,1.0
+Clarification cases correct,5/5,5/5
+Rejection cases correct,2/3,3/3
+Misreadings,2,0
