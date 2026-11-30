@@ -384,3 +384,81 @@ def test_english_words_are_not_misheard_as_urgent(client, transcript):
 def test_time_inside_other_sentences_is_not_a_clock_question(client, transcript):
     body = suggest(client, transcript, "en-IN")
     assert "What time is it now?" not in texts(body)
+
+
+@pytest.mark.parametrize(("transcript", "first"), [
+    ("I am having fever", "I have a fever."),
+    ("my head is paining", "My head hurts."),
+    ("I am having body pain", "My whole body is aching."),
+    ("I am having cold and cough", "I have a cold and a cough."),
+    ("I am having loose motion", "I have loose motions."),
+    ("my BP is high", "I think my BP is not normal."),
+    ("sugar is low", "I think my sugar level is not normal."),
+    ("giddiness", "I feel dizzy."),
+    ("I am not getting sleep", "I can't sleep."),
+    ("I am not feeling hungry", "I'm not hungry."),
+    ("close the fan", "Please switch off the fan."),
+    ("open the light", "I'd like the light on, please."),
+    ("give me hot water", "I'd like some hot water, please."),
+    ("I want curd rice", "I'd like some curd rice, please."),
+    ("kindly call my son", "Please help me call my son."),
+    ("time pass", "I'm bored."),
+    ("come fast", "Please come quickly."),
+    ("when will my son come", "When will my son come?"),
+    ("have you eaten", "Have you eaten?"),
+    ("I want to go to nature call", "I need to go to the toilet."),
+    ("no problem", "No problem, it's okay."),
+    ("call aunty", "Please help me call my aunt."),
+    ("tension", "I feel worried."),
+])
+def test_indian_english(client, transcript, first):
+    body = suggest(client, transcript, "en-IN")
+    assert_contract(body)
+    assert texts(body)[0] == first
+
+
+@pytest.mark.parametrize(("transcript", "first"), [
+    ("காய்ச்சலா இருக்கு", "எனக்குக் காய்ச்சலா இருக்கு."),
+    ("சளி பிடிச்சிருக்கு", "எனக்குச் சளியும் இருமலும் இருக்கிறது."),
+    ("உடம்பு வலிக்குது", "உடம்பெல்லாம் வலிக்குது."),
+    ("வயித்துப்போக்கு", "எனக்கு வயிற்றுப்போக்கு இருக்கிறது."),
+    ("சுகர் கம்மியா இருக்கு", "சுகர் சரியில்லன்னு தோணுது."),
+    ("பசிக்கல", "எனக்குப் பசி இல்லை."),
+    ("சாப்டீங்களா", "சாப்டீங்களா?"),
+    ("எங்க போறீங்க", "எங்க போறீங்க?"),
+    ("அம்மா எப்போ வருவாங்க", "அம்மா எப்போ வருவாங்க?"),
+    ("சீக்கிரம் வாங்க", "சீக்கிரம் வாங்க."),
+    ("இட்லி வேணும்", "எனக்கு இட்லி வேணும்."),
+    ("சுடு தண்ணி வேணும்", "எனக்குச் சுடு தண்ணி வேணும்."),
+    ("இளநீர் வேணும்", "எனக்கு இளநீர் வேணும்."),
+    ("சித்தி எப்போ வருவாங்க", "சித்தி எப்போ வருவாங்க?"),
+    ("செம்மையா இருக்கு", "செம்ம!"),
+    ("என்ன பண்றது", "நான் என்ன செய்வது?"),
+    ("kaichal ah irukku", "எனக்குக் காய்ச்சலா இருக்கு."),
+    ("pasikala", "பசிக்கல."),
+    ("saapteengala", "சாப்டீங்களா?"),
+    ("enga poreenga", "எங்க போறீங்க?"),
+    ("amma eppo varuvaanga", "அம்மா எப்போ வருவாங்க?"),
+    ("idli venum", "எனக்கு இட்லி வேணும்."),
+    ("enna panradhu", "என்ன பண்றது?"),
+    ("romba tension ah irukku", "எனக்குக் கவலையா இருக்கு."),
+])
+def test_colloquial_tamil_and_tanglish(client, transcript, first):
+    body = suggest(client, transcript, "ta-IN")
+    assert_contract(body)
+    assert texts(body)[0] == first
+
+
+@pytest.mark.parametrize(("transcript", "language", "wrong"), [
+    ("பசிக்கல", "ta-IN", "எனக்குச் சாப்பாடு வேண்டும்."),
+    ("pasikala", "ta-IN", "எனக்குச் சாப்பாடு வேணும்."),
+    ("have you eaten", "en-IN", "I'd like something to eat, please."),
+    ("I am not getting sleep", "en-IN", "I don't want to sleep right now."),
+    ("close the fan", "en-IN", "I'd like the fan on, please."),
+    ("enga poreenga", "ta-IN", "I'm bored."),
+    ("light podunga", "ta-IN", "I think my BP is not normal."),
+    ("fan off pannunga", "ta-IN", "I think my BP is not normal."),
+    ("enna panradhu", "ta-IN", "எனக்கு ஃபேன் வேணும்."),
+])
+def test_colloquial_forms_are_not_reversed_or_misread(client, transcript, language, wrong):
+    assert wrong not in texts(suggest(client, transcript, language))

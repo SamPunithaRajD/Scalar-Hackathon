@@ -116,6 +116,13 @@ SOCIAL = {
     "what_happened": {"en": ("What happened?", "Can you tell me what happened?"), "w": ("என்ன நடந்தது?", "என்ன நடந்தது என்று சொல்லுங்கள்."), "s": ("என்ன ஆச்சு?", "என்ன நடந்துச்சுன்னு சொல்லுங்க.")},
     "bored": {"en": ("I'm bored.", "Can we do something together?"), "w": ("எனக்குச் சலிப்பாக இருக்கிறது.", "நாம் ஏதாவது சேர்ந்து செய்யலாமா?"), "s": ("போர் அடிக்குது.", "ஏதாவது சேர்ந்து பண்ணலாமா?")},
     "enough": {"en": ("That's enough, thank you.", "No more, please."), "w": ("போதும், நன்றி.", "இனி வேண்டாம்."), "s": ("போதும், நன்றி.", "இனிமே வேணாம்.")},
+    "no_appetite": {"en": ("I'm not hungry.", "I don't feel like eating now."), "w": ("எனக்குப் பசி இல்லை.", "இப்போது சாப்பிட மனமில்லை."), "s": ("பசிக்கல.", "இப்ப சாப்பிட மனசு இல்ல.")},
+    "ate_question": {"en": ("Have you eaten?", "Did you have your food?"), "w": ("சாப்பிட்டீர்களா?", "நீங்கள் சாப்பிட்டீர்களா?"), "s": ("சாப்டீங்களா?", "சாப்பாடு ஆச்சா?")},
+    "where_going": {"en": ("Where are you going?", "Please stay a little longer."), "w": ("எங்கே போகிறீர்கள்?", "இன்னும் கொஞ்சம் இருங்கள்."), "s": ("எங்க போறீங்க?", "இன்னும் கொஞ்சம் இருங்க.")},
+    "what_to_do": {"en": ("What should I do?", "I don't know what to do."), "w": ("நான் என்ன செய்வது?", "என்ன செய்வது என்று தெரியவில்லை."), "s": ("என்ன பண்றது?", "என்ன பண்றதுன்னே தெரியல.")},
+    "great": {"en": ("That's wonderful!", "I'm really happy about this."), "w": ("மிகவும் அருமை!", "எனக்கு மிகவும் மகிழ்ச்சி."), "s": ("செம்ம!", "ரொம்ப சந்தோஷம்.")},
+    "no_problem": {"en": ("No problem, it's okay.", "Don't worry about it."), "w": ("பரவாயில்லை.", "கவலைப்படாதீர்கள்."), "s": ("பரவாயில்ல.", "கவலைப்படாதீங்க.")},
+    "tell_me": {"en": ("Please tell me.", "What is it? Tell me."), "w": ("சொல்லுங்கள்.", "என்ன விஷயம்? சொல்லுங்கள்."), "s": ("சொல்லுங்க.", "என்ன விஷயம்? சொல்லுங்க.")},
     "stop": {"en": ("Please stop.", "Please stop, I need a moment."), "w": ("தயவுசெய்து நிறுத்துங்கள்.", "நிறுத்துங்கள், எனக்குக் கொஞ்சம் நேரம் வேண்டும்."), "s": ("நிறுத்துங்க.", "கொஞ்சம் நிறுத்துங்க, ஒரு நிமிஷம்.")},
 }
 
@@ -141,7 +148,17 @@ ASK = {
     "volume_up": {"en": ("Could you turn the volume up, please?", "I can't hear it properly."), "w": ("தயவுசெய்து சத்தத்தைக் கூட்டுங்கள்.", "எனக்குச் சரியாகக் கேட்கவில்லை."), "s": ("சவுண்ட் கொஞ்சம் கூட்டுங்க.", "சரியா கேக்கல.")},
     "volume_down": {"en": ("Could you turn the volume down, please?", "It's too loud for me."), "w": ("தயவுசெய்து சத்தத்தைக் குறையுங்கள்.", "சத்தம் அதிகமாக இருக்கிறது."), "s": ("சவுண்ட் கொஞ்சம் குறைங்க.", "ரொம்ப சத்தமா இருக்கு.")},
     "get_up": {"en": ("Please help me get up.", "Could you help me sit up?"), "w": ("எழுந்திருக்க உதவுங்கள்.", "உட்கார உதவுங்கள்."), "s": ("எழுந்திருக்க உதவி பண்ணுங்க.", "உக்கார உதவி பண்ணுங்க.")},
+    "come_fast": {"en": ("Please come quickly.", "I need you here now."), "w": ("தயவுசெய்து சீக்கிரம் வாருங்கள்.", "உடனே இங்கே வாருங்கள்."), "s": ("சீக்கிரம் வாங்க.", "உடனே இங்க வாங்க.")},
     "brush_teeth": {"en": ("I'd like to brush my teeth.", "Could you help me brush my teeth?"), "w": ("நான் பல் தேய்க்க வேண்டும்.", "பல் தேய்க்க உதவுங்கள்."), "s": ("பல் தேய்க்கணும்.", "பல் தேய்க்க உதவி பண்ணுங்க.")},
+}
+
+SYMPTOMS = {
+    "fever": {"en": ("I have a fever.", "Could you check my temperature, please?"), "w": ("எனக்குக் காய்ச்சல் இருக்கிறது.", "என் உடல் வெப்பநிலையைப் பாருங்கள்."), "s": ("எனக்குக் காய்ச்சலா இருக்கு.", "ஜுரம் இருக்கான்னு பாருங்க.")},
+    "cold_cough": {"en": ("I have a cold and a cough.", "Could I have some warm water, please?"), "w": ("எனக்குச் சளியும் இருமலும் இருக்கிறது.", "கொஞ்சம் வெந்நீர் தாருங்கள்."), "s": ("சளி, இருமல் இருக்கு.", "கொஞ்சம் சுடு தண்ணி குடுங்க.")},
+    "loose_motion": {"en": ("I have loose motions.", "I need to go to the toilet quickly."), "w": ("எனக்கு வயிற்றுப்போக்கு இருக்கிறது.", "நான் உடனே பாத்ரூம் போக வேண்டும்."), "s": ("வயித்துப்போக்கா இருக்கு.", "உடனே பாத்ரூம் போகணும்.")},
+    "bp": {"en": ("I think my BP is not normal.", "Could you check my BP, please?"), "w": ("என் பிபி சரியில்லை என்று நினைக்கிறேன்.", "தயவுசெய்து என் பிபியைப் பாருங்கள்."), "s": ("பிபி சரியில்லன்னு தோணுது.", "பிபி செக் பண்ணுங்க.")},
+    "sugar": {"en": ("I think my sugar level is not normal.", "Could you check my sugar, please?"), "w": ("என் சர்க்கரை அளவு சரியில்லை என்று நினைக்கிறேன்.", "தயவுசெய்து என் சுகரைப் பாருங்கள்."), "s": ("சுகர் சரியில்லன்னு தோணுது.", "சுகர் செக் பண்ணுங்க.")},
+    "body_pain": {"en": ("My whole body is aching.", "Could I have something for the pain, please?"), "w": ("என் உடல் முழுவதும் வலிக்கிறது.", "வலிக்கு ஏதாவது தாருங்கள்."), "s": ("உடம்பெல்லாம் வலிக்குது.", "வலிக்கு ஏதாவது குடுங்க.")},
 }
 
 WHERE_TOILET = {"en": ("Where is the toilet?", "I need to go to the toilet."), "w": ("கழிப்பறை எங்கே?", "நான் பாத்ரூம் போக வேண்டும்."), "s": ("பாத்ரூம் எங்க?", "பாத்ரூம் போகணும்.")}
@@ -343,6 +360,19 @@ class Composer:
             return f"{forms['nom']} எங்க?", f"{forms['acc']} கூப்பிடுங்க."
         return f"{forms['nom']} எங்கே?", f"{forms['acc']} கூப்பிடுங்கள்."
 
+    def when_come(self) -> tuple[str, str] | None:
+        people = self.analysis.keys("person")
+        if not people:
+            return None
+        if self.style == "en":
+            data = PEOPLE[people[0]]
+            name = f"my {data['en']}" if data["en_own"] else data["en"]
+            return f"When will {name} come?", f"Could you call {name}, please?"
+        forms = self.person(people[0])
+        if self.style == "s":
+            return f"{forms['nom']} எப்போ வருவாங்க?", f"{forms['acc']} கூப்பிடுங்க."
+        return f"{forms['nom']} எப்போது வருவார்?", f"{forms['acc']} கூப்பிடுங்கள்."
+
     def past_need(self, key: str) -> str | None:
         template = PAST_NEEDS.get(key, {}).get(self.style)
         return self._finish(template.format(t=self._time(skip_now=True))) if template else None
@@ -407,9 +437,14 @@ def interpret(analysis: Analysis, answered: list[str], declined: set[str]) -> Re
         add(first, "your_words")
         add(second, "possible_meaning")
 
-    where = analysis.has("ask", "where")
+    for key in analysis.keys("symptom"):
+        first, second = SYMPTOMS[key][compose.style]
+        add(first, "your_words")
+        add(second, "possible_meaning")
+
+    where = analysis.has("ask", "where") or analysis.has("ask", "when_come")
     if where:
-        lines = compose.where()
+        lines = compose.where() if analysis.has("ask", "where") else compose.when_come()
         if lines:
             add(lines[0], "your_words")
             add(lines[1], "possible_meaning")

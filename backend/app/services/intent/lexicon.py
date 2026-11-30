@@ -44,9 +44,35 @@ PEOPLE = {
     "friend": _person("friend", "them", True, True, "நண்பர்", "நண்பரை", "நண்பருக்கு", "நண்பரிடம்", "நண்பர்கிட்ட"),
     "doctor": _person("the doctor", "them", False, False, "டாக்டர்", "டாக்டரை", "டாக்டருக்கு", "டாக்டரிடம்", "டாக்டர்கிட்ட"),
     "nurse": _person("the nurse", "them", False, False, "நர்ஸ்", "நர்ஸை", "நர்ஸுக்கு", "நர்ஸிடம்", "நர்ஸ்கிட்ட"),
+    "uncle": _person("uncle", "him", True, False, "மாமா", "மாமாவை", "மாமாவுக்கு", "மாமாவிடம்", "மாமாகிட்ட"),
+    "aunt": _person("aunt", "her", True, False, "அத்தை", "அத்தையை", "அத்தைக்கு", "அத்தையிடம்", "அத்தைகிட்ட"),
+    "chithi": _person("aunt", "her", True, False, "சித்தி", "சித்தியை", "சித்திக்கு", "சித்தியிடம்", "சித்திகிட்ட"),
+    "chithappa": _person("uncle", "him", True, False, "சித்தப்பா", "சித்தப்பாவை", "சித்தப்பாவுக்கு", "சித்தப்பாவிடம்", "சித்தப்பாகிட்ட"),
+    "periyamma": _person("aunt", "her", True, False, "பெரியம்மா", "பெரியம்மாவை", "பெரியம்மாவுக்கு", "பெரியம்மாவிடம்", "பெரியம்மாகிட்ட"),
+    "periyappa": _person("uncle", "him", True, False, "பெரியப்பா", "பெரியப்பாவை", "பெரியப்பாவுக்கு", "பெரியப்பாவிடம்", "பெரியப்பாகிட்ட"),
 }
 
-VOCATIVE = {"mother": "Mum", "father": "Dad", "doctor": "Doctor", "nurse": "Nurse", "grandmother": "Grandma", "grandfather": "Grandpa"}
+VOCATIVE = {
+    "mother": "Mum", "father": "Dad", "doctor": "Doctor", "nurse": "Nurse", "grandmother": "Grandma", "grandfather": "Grandpa",
+    "uncle": "Uncle", "aunt": "Aunty", "chithi": "Aunty", "chithappa": "Uncle", "periyamma": "Aunty", "periyappa": "Uncle",
+}
+
+DISHES = [
+    ("idli", ["idli", "idly", "idlis"], ["இட்லி*"], ["idli*", "idly*", "itli*"], "some idli", "இட்லி"),
+    ("dosa", ["dosa", "dosai", "dosas"], ["தோசை*", "தோச*"], ["dosa*", "dosai*", "thosai*", "dhosa*"], "a dosa", "தோசை"),
+    ("curd_rice", ["curd", "curdrice"], ["தயிர்*"], ["thayir*", "thair*", "thayiru*", "curd*"], "some curd rice", "தயிர் சாதம்"),
+    ("rice", ["rice", "meals"], ["சாதம்*", "சோறு*", "சோத்*"], ["saadham*", "sadam*", "saatham*", "satham*", "soru*", "sothu*", "meals*"], "some rice", "சாதம்"),
+    ("chapati", ["chapati", "chapathi", "chappathi", "roti", "chapatis"], ["சப்பாத்தி*"], ["chapathi*", "chappathi*", "chapati*", "sapathi*"], "a chapati", "சப்பாத்தி"),
+    ("pongal", ["pongal"], ["பொங்கல்*"], ["pongal*"], "some pongal", "பொங்கல்"),
+    ("porridge", ["porridge", "kanji", "conjee"], ["கஞ்சி*"], ["kanji*", "kanchi*", "ganji*"], "some kanji", "கஞ்சி"),
+    ("upma", ["upma", "uppuma"], ["உப்புமா*"], ["upma*", "uppuma*"], "some upma", "உப்புமா"),
+    ("biscuit", ["biscuit", "biscuits", "cookies"], ["பிஸ்கட்*", "பிஸ்கெட்*"], ["biscuit*", "biskut*", "biskit*"], "some biscuits", "பிஸ்கட்"),
+    ("fruit", ["fruit", "fruits", "banana", "bananas", "apple", "orange"], ["பழம்*", "வாழைப்பழ*", "பழங்க*"], ["pazham*", "palam*", "vazhaipazham*"], "some fruit", "பழம்"),
+    ("juice", ["juice"], ["ஜூஸ்*", "சாறு*"], ["juice*", "joos*", "jus"], "some juice", "ஜூஸ்"),
+    ("milk", ["milk"], ["பால்", "பாலு*", "பால"], [], "some milk", "பால்"),
+    ("coconut_water", ["tender", "ilaneer", "elaneer"], ["இளநீர்*", "இளநீ*"], ["ilaneer*", "elaneer*", "ilani*", "ilaneeru*"], "some tender coconut water", "இளநீர்"),
+    ("hot_water", [], ["வெந்நீர்*", "வென்னீர்*"], ["venneer*", "vennir*", "venneeru*"], "some hot water", "வெந்நீர்"),
+]
 
 PAST_NEEDS = {
     "food": {"en": "I ate{t}.", "w": "{t}நான் சாப்பிட்டேன்.", "s": "{t}சாப்டேன்."},
@@ -85,6 +111,8 @@ NEEDS = {
     "temple": {"type": "activity", "en": "go to the temple", "ta": "கோயிலுக்குப் போக"},
     "make_call": {"type": "activity", "en": "make a phone call", "ta": "ஒரு போன் செய்ய", "ta_s": "ஒரு போன் பண்ண"},
 }
+NEEDS.update({f"dish_{key}": {"type": "thing", "en": en, "bare": en.removeprefix("some ").removeprefix("a "), "ta": ta} for key, _, _, _, en, ta in DISHES})
+NEEDS["dish_hot_water"]["ta_s"] = "சுடு தண்ணி"
 
 FEELINGS = {
     "sad": {"en": "sad", "ta": "சோகமாக", "follow_en": "I would like to talk to someone.", "follow_w": "யாரிடமாவது பேச வேண்டும்.", "follow_s": "யார்கிட்டயாவது பேசணும்."},
@@ -143,6 +171,12 @@ ENTRIES = [
     entry("person", "friend", ["friend", "friends"], ["நண்ப*", "பிரண்ட*", "ஃப்ரெண்ட*", "ப்ரெண்ட*"], ["nanban*", "nanbar*", "nanba", "friendu*"]),
     entry("person", "doctor", ["doctor", "doctors", "doc"], ["டாக்டர*", "மருத்துவர*", "மருத்தவர*", "மறுத்தவர*", "மறுத்துவர*", "டாக்டரை*"], ["doctor*", "daktar*", "maruthuvar*"]),
     entry("person", "nurse", ["nurse", "nurses"], ["நர்ஸ*", "நர்ஸ்*", "செவிலி*"], ["nurse*", "nursu*"]),
+    entry("person", "uncle", ["uncle", "uncles", "uncleji"], ["மாமா*", "மாமாவ*"], ["maama*", "maamaa*", "mamavu*", "mamava"]),
+    entry("person", "aunt", ["aunt", "aunty", "auntie", "aunts", "aunties"], ["அத்தை*", "ஆண்ட்டி*", "ஆன்ட்டி*"], ["athai*", "aththai*", "atthai*", "aunty*"]),
+    entry("person", "chithi", [], ["சித்தி*"], ["chithi*", "chiththi*", "sithi*"]),
+    entry("person", "chithappa", [], ["சித்தப்பா*"], ["chithappa*", "sithappa*", "chiththappa*"]),
+    entry("person", "periyamma", [], ["பெரியம்மா*"], ["periyamma*", "periamma*"]),
+    entry("person", "periyappa", [], ["பெரியப்பா*"], ["periyappa*", "periappa*"]),
 
     entry("action", "talk", ["talk", "talking", "speak", "speaking", "tell", "chat"], ["பேச*"], ["pesa*", "pesu*", "pesan*", "pesanum", "peasanum"]),
     entry("action", "call", ["call", "calling", "called", "ring"], ["கூப்பிடு*", "கூப்பிட*", "கூப்டு*"], ["koopidu*", "kupidu*", "kooptu*", "koopdu*"]),
@@ -162,10 +196,10 @@ ENTRIES = [
     entry("need", "charger", ["charge", "charger", "charging"], ["சார்ஜ்*", "சார்ஜர்*"], ["charge*", "chaarj*", "charj*", "sarj*"]),
     entry("need", "help", ["help", "helping"], ["உதவ*", "ஹெல்ப்*"], ["udhavi*", "uthavi*", "udavi*", "helpu*"]),
     entry("need", "clothes", ["clothes", "dress", "shirt", "clothing"], ["டிரஸ்*", "ட்ரெஸ்*", "டிரெஸ்*", "துணி*", "சட்டை*"], ["dressu*", "thuni*", "sattai*", "dress*"]),
-    entry("need", "fan", ["fan"], ["ஃபேன்*", "பேன்*", "மின்விசிறி*"], ["fanu*", "fan*", "fanna", "fanai"]),
+    entry("need", "fan", ["fan"], ["ஃபேன்*", "பேன்*", "மின்விசிறி*"], ["fanu", "fan", "fanai"]),
     entry("need", "light", ["light", "lights", "lamp"], ["லைட்*", "விளக்கு*"], ["lightu*", "lighta", "vilakku*"]),
     entry("need", "tv", ["tv", "television"], ["டிவி*", "டீவி*", "தொலைக்காட்சி*"], ["tvla", "tivi*", "teevee*"]),
-    entry("need", "toilet", ["toilet", "bathroom", "washroom", "loo", "pee", "urine", "potty"], ["பாத்ரூம்*", "கழிப்பறை*", "டாய்லெட்*", "ஒன்னுக்கு*", "ரெண்டுக்கு*"], ["bathroom*", "toilet*", "onnukku*", "onuku*", "rendukku*"]),
+    entry("need", "toilet", ["toilet", "bathroom", "washroom", "loo", "pee", "urine", "potty", "latrine", "motion", "motions"], ["பாத்ரூம்*", "கழிப்பறை*", "டாய்லெட்*", "ஒன்னுக்கு*", "ரெண்டுக்கு*"], ["bathroom*", "toilet*", "onnukku*", "onuku*", "rendukku*"]),
     entry("need", "bath", ["bath", "shower", "bathe", "wash"], ["குளிக்க*", "குளியல்*", "குளிச்*"], ["kulikka*", "kulika*", "kulikanum", "kulich*"]),
     entry("need", "rest", ["rest"], ["ஓய்வ*"], ["oyvu*", "oivu*", "rest*"]),
     entry("need", "sleep", ["sleep", "sleepy", "nap"], ["தூங்க*", "தூக்கம*"], ["thoonga*", "thunga*", "thookam*", "thookkam*", "thukkam*"]),
@@ -179,16 +213,16 @@ ENTRIES = [
 
     entry("feeling", "sad", ["sad", "unhappy"], ["சோக*"], ["sogam*", "sokam*", "sogama*", "varutham*", "kashtam*", "kastam*"], **{"வருத்தமாக": ["வருத்த*"], "கஷ்டமாக": ["கஷ்ட*"]}),
     entry("feeling", "lonely", ["lonely", "alone"], ["தனிமை*"], ["thanimai*", "thanimaiya"], **{"தனியாக": ["தனியா*"]}),
-    entry("feeling", "worried", ["worried", "worry", "anxious", "tense", "nervous"], ["கவலை*"], ["kavalai*", "kavala", "tension*"], **{"டென்ஷனாக": ["டென்ஷன்*"]}),
+    entry("feeling", "worried", ["worried", "worry", "anxious", "tense", "tension", "tensed", "nervous"], ["கவலை*"], ["kavalai*", "kavala", "tension*"], **{"டென்ஷனாக": ["டென்ஷன்*"]}),
     entry("feeling", "scared", ["scared", "afraid", "frightened", "fear"], ["பயம*", "பயமா*", "பயந்*", "பயப்ப*"], ["bayam*", "payam*", "bayama*", "bayanth*", "bayand*"]),
     entry("feeling", "tired", ["tired", "exhausted", "weak"], ["சோர்வ*"], ["sorvu*", "sorva*", "kalaippu*", "tired*"], **{"களைப்பாக": ["களைப்*"]}),
     entry("feeling", "angry", ["angry", "upset", "frustrated", "annoyed", "irritated"], ["கோப*"], ["kobam*", "kopam*", "kobama*"], **{"எரிச்சலாக": ["எரிச்ச*"]}),
     entry("feeling", "happy", ["happy", "glad"], ["சந்தோஷ*", "சந்தோச*"], ["santhosham*", "sandhosham*", "santhosam*", "sandosam*", "happy*"], **{"மகிழ்ச்சியாக": ["மகிழ்ச்சி*"]}),
     entry("feeling", "cold", ["cold", "chilly", "freezing", "shivering"], ["குளிர*", "குளிரு*"], ["kulir*", "kuliru*", "kuluru*"]),
     entry("feeling", "hot", ["hot", "sweating", "sweaty", "warm"], ["புழுக்க*", "வேர்க்*", "வியர்*", "சூடா*"], ["puzhukkam*", "pulukkam*", "verkku*", "verku*", "soodaa*", "sooda"]),
-    entry("feeling", "dizzy", ["dizzy", "giddy", "lightheaded", "faint"], ["மயக்க*", "சுத்து*", "சுற்று*", "தலைசுத்*"], ["mayakkam*", "mayakama*", "mayakam*", "suthudhu", "suththudhu", "suthuthu", "sutthudhu"]),
+    entry("feeling", "dizzy", ["dizzy", "giddy", "giddiness", "dizziness", "lightheaded", "faint", "fainting"], ["மயக்க*", "சுத்து*", "சுற்று*", "தலைசுத்*"], ["mayakkam*", "mayakama*", "mayakam*", "suthudhu", "suththudhu", "suthuthu", "sutthudhu"]),
 
-    entry("pain", "pain", ["pain", "hurt", "hurts", "hurting", "ache", "aching", "sore", "painful"], ["வலி*"], ["vali*", "valikkudhu", "valikudhu", "valikuthu", "valikithu", "valikuthe"]),
+    entry("pain", "pain", ["pain", "pains", "paining", "pained", "hurt", "hurts", "hurting", "ache", "aching", "sore", "painful"], ["வலி*"], ["vali*", "valikkudhu", "valikudhu", "valikuthu", "valikithu", "valikuthe"]),
     entry("body", "head", ["head", "headache"], ["தலை*"], ["thalai*", "thala", "thalaila", "thalaivali"]),
     entry("body", "chest", ["chest"], ["நெஞ்சு*", "நெஞ்ச*"], ["nenju*", "nenjil*", "nenchu*", "nenjula"]),
     entry("body", "stomach", ["stomach", "tummy", "belly"], ["வயிறு*", "வயித்*", "வயிற்*"], ["vayiru*", "vayithu*", "vayitru*", "vaithu*", "vairu*"]),
@@ -213,9 +247,10 @@ ENTRIES = [
     entry("want", "want", ["want", "wanted", "need", "needed", "wanna", "would", "like"], ["வேண்டு*", "வேணு*", "தேவை*", "விரும்பு*", "ஆசை*"], ["venum*", "vennum", "vendum*", "thevai*", "theva", "venu", "aasai*"]),
     entry("negation", "no", ["no", "not", "don't", "dont", "never", "didn't", "doesn't", "nothing", "nope", "off"], ["வேண்டா*", "வேணா*", "இல்லை", "இல்ல", "இல்லங்க", "ஆஃப்*", "ஆப்*", "நிறுத்து*", "அணை*"], ["venam", "venaam", "vendam", "vendaam", "illa", "illai", "illainga", "illanga", "offu", "aff", "niruthu*"]),
     entry("feel", "feel", ["feel", "feeling", "felt"], ["உணர்*"]),
-    entry("polite", "please", ["please", "pls", "plz"], ["தயவுசெய்து", "ப்ளீஸ்", "பிளீஸ்"], ["please*", "plsss", "dhayavuseidhu", "thayavuseithu"]),
+    entry("polite", "please", ["please", "pls", "plz", "kindly"], ["தயவுசெய்து", "ப்ளீஸ்", "பிளீஸ்"], ["please*", "plsss", "dhayavuseidhu", "thayavuseithu"]),
 ]
 
+ENTRIES += [entry("need", f"dish_{key}", en, ta, rom) for key, en, ta, rom, _, _ in DISHES]
 
 @dataclass(frozen=True)
 class Phrase:
@@ -231,6 +266,79 @@ def phrase(kind, key, en=(), ta=(), rom=()):
 
 
 PHRASES = [
+    phrase("symptom", "fever",
+           ["having fever", "have fever", "have a fever", "got fever", "high fever", "feeling feverish", "feverish", "fever", "high temperature",
+            "running temperature", "having temperature"],
+           ["காய்ச்சல்*", "காச்சல்*", "ஜுரம்*", "ஜொரம்*", "சுரம்*", "ஜூரம்*", "பீவர்*", "ஃபீவர்*"],
+           ["kaaichal*", "kaichal*", "kaichel*", "kaachal*", "kachal*", "juram*", "jooram*", "jwaram*", "suram*", "feveru*"]),
+    phrase("symptom", "cold_cough",
+           ["cold and cough", "having cold", "have a cold", "having a cold", "caught a cold", "caught cold", "runny nose", "blocked nose",
+            "nose is running", "cough and cold", "having cough", "coughing", "cough", "sneezing", "throat infection"],
+           ["சளி*", "இருமல்*", "இருமு*", "தும்மல்*", "மூக்கு ஒழுகு*", "மூக்கடைப்*"],
+           ["sali*", "saali*", "irumal*", "irumbal*", "irumu*", "thummal*", "tummal*"]),
+    phrase("symptom", "loose_motion",
+           ["loose motion", "loose motions", "loose stools", "diarrhoea", "diarrhea", "stomach upset", "upset stomach", "motion problem"],
+           ["வயித்துப்போக்*", "வயிற்றுப்போக்*", "பேதி*", "வயிறு கலக்*", "வயித்தைக் கலக்*", "லூஸ் மோஷன்*"],
+           ["vayithupokku*", "vayitrupokku*", "vayithu|vayiru|vairu pokku*|kalakk*", "bedhi*", "loose|loosu motion*"]),
+    phrase("symptom", "bp",
+           ["bp is high", "bp is low", "high bp", "low bp", "bp high", "bp low", "blood pressure", "bp problem", "check my bp", "my bp", "bp"],
+           ["பிபி*", "பி.பி*", "ரத்த அழுத்த*", "இரத்த அழுத்த*", "பிரஷர்*"],
+           ["bp", "pressure|pressuru adhigam*|kammi*|eri*|high*|low*"]),
+    phrase("symptom", "sugar",
+           ["sugar is low", "sugar is high", "low sugar", "high sugar", "sugar level", "sugar low", "sugar high", "check my sugar", "sugar check",
+            "my sugar", "diabetes", "blood sugar"],
+           ["சுகர்* கம்மி*|குறை*|அதிகம்*|அதிக*|ஏறி*|இறங்*|செக்*|லெவல்*|பாரு*|பாருங்க*", "சர்க்கரை அளவு*", "சர்க்கரை நோய்*", "சக்கரை அளவு*"],
+           ["sugar* kammi*|korai*|kurai*|adhigam*|athigam*|eri*|irang*|check*|level*|paaru*|paarunga*"]),
+    phrase("symptom", "body_pain",
+           ["body pain", "body ache", "body aches", "body is paining", "body paining", "whole body pain", "my body hurts", "body is aching",
+            "pain all over"],
+           ["உடம்பு* வலி*", "உடம்பெல்லாம் வலி*", "உடல் வலி*", "உடம்பு வலிக்*", "கை கால் வலி*", "கைகால் வலி*"],
+           ["udambu|odambu|udampu|odampu vali*", "udambellam|odambellam vali*", "kai kaal vali*"]),
+    phrase("social", "no_appetite",
+           ["not hungry", "not feeling hungry", "no appetite", "not having appetite", "don't feel like eating", "dont feel like eating",
+            "don't want to eat", "do not feel like eating", "no hunger"],
+           ["பசிக்கல*", "பசிக்கவில்லை", "பசிக்கலை", "பசி இல்ல*", "பசி இல்லை", "சாப்பிட பிடிக்கல*", "சாப்பிட மனசு இல்ல*", "சாப்பிட தோணல*"],
+           ["pasikala*", "pasikkala*", "pasikkalai", "pasi illa*", "saapida|sapida pidikkala*|pidikala*|thonala*", "saapida|sapida manasu illa*"]),
+    phrase("social", "ate_question",
+           ["have you eaten", "did you eat", "had your food", "have you had food", "have you had your food", "had food", "did you have food",
+            "had lunch", "had dinner", "had breakfast", "had your lunch", "had your dinner"],
+           ["சாப்டீங்களா*", "சாப்பிட்டீங்களா*", "சாப்பிட்டீர்களா*", "சாப்டியா*", "சாப்பிட்டியா*", "சாப்டாச்சா*", "சாப்பிட்டாச்சா*", "சாப்பாடு ஆச்சா*"],
+           ["saapteengala*", "sapteengala*", "saaptingala*", "saptingala*", "saaptiya*", "saptiya*", "sapdiya*", "saaptacha*", "saptacha*",
+            "saapadu|sapadu aacha*|achaa*"]),
+    phrase("social", "where_going",
+           ["where are you going", "where you are going", "where are you off to", "where going"],
+           ["எங்க போறீங்க*", "எங்கே போகிறீர்கள்*", "எங்க போற*", "எங்க கிளம்பு*"],
+           ["enga|enge|yenga poreenga*|poringa*|porenga*|pora*|pogeenga*|kelamb*|kilamb*"]),
+    phrase("social", "what_to_do",
+           ["what to do", "what should i do", "what can i do", "what do i do", "what will i do"],
+           ["என்ன பண்றது*", "என்ன பண்ணுறது*", "என்ன பண்ணட்டும்*", "என்ன செய்வது*", "என்ன செய்ய*"],
+           ["enna|yenna panradhu*|panrathu*|pannuradhu*|pannattum*|seivadhu*|seiradhu*|seyyuradhu*"]),
+    phrase("social", "great",
+           ["super", "superb", "very nice", "so nice", "too good", "awesome", "wonderful", "fantastic", "that's nice", "thats nice", "very good"],
+           ["செம்ம*", "சூப்பர்*", "அருமை*", "ரொம்ப நல்லா இருக்கு*"],
+           ["semma*", "super*", "superu*", "arumai*", "romba nalla irukku*"]),
+    phrase("social", "no_problem",
+           ["no problem", "no issue", "no issues", "not a problem", "it's okay", "its okay", "it's ok", "its ok", "never mind", "nevermind",
+            "doesn't matter", "chalta hai"],
+           ["பரவாயில்ல*", "பரவாயில்லை", "பரவால்ல*", "பிரச்சனை இல்ல*", "பிரச்சினை இல்ல*"],
+           ["paravaala*", "paravailla*", "paravaayilla*", "paravala*", "paravalla*", "prachanai|pirachanai|prachana illa*"]),
+    phrase("social", "tell_me",
+           ["tell no", "tell na", "tell me", "please tell", "tell me please", "tell me na"],
+           ["சொல்லுங்க", "சொல்லுங்கள்", "சொல்லு", "சொல்லேன்"],
+           ["sollunga", "sollungo", "sollu", "sollen", "sollungalen"]),
+    phrase("request", "come_fast",
+           ["come fast", "come quickly", "come soon", "come immediately", "quickly come", "come early", "come here fast", "come here quickly",
+            "come here immediately"],
+           ["சீக்கிரம் வா*", "சீக்கிரமா வா*", "உடனே வா*", "சீக்கிரம் வந்துரு*", "சீக்கிரம் வந்துடு*"],
+           ["seekiram|sikiram|seekrama|seekirama|sikirama|udane|odane vaa*|va|vanga*|vaanga*|vandhuru*|vanthuru*|vandhudu*"]),
+    phrase("need", "toilet",
+           ["nature call", "natures call", "nature's call", "pass motion", "go for motion", "pass urine", "go to bathroom", "go to toilet"],
+           ["ஒன்னுக்கு போக*", "ரெண்டுக்கு போக*", "பாத்ரூம் போக*"], ["onnukku|onuku|rendukku poga*|ponum*|poganum*"]),
+    phrase("need", "dish_hot_water",
+           ["hot water", "warm water", "boiled water", "lukewarm water"],
+           ["சுடு தண்ணி*|தண்ணீர்*|தண்ணீ*", "சூடான தண்ணி*|தண்ணீர்*", "வெது வெதுப்பான தண்ணி*|தண்ணீர்*"],
+           ["sudu|soodu|chudu thanni*|thaneer*|thanneer*", "soodana|sudana thanni*|thanneer*"]),
+    phrase("need", "dish_coconut_water", ["coconut water", "tender coconut", "tender coconut water"], [], ["ilaneer|elaneer|ilani thanni*"]),
     phrase("urgent", "breath",
            ["can't breathe", "cannot breathe", "cant breathe", "can not breathe", "short of breath", "breathless", "breathing problem", "breathing difficulty"],
            ["மூச்சு விட முடியல*", "மூச்சு விட முடியவில்லை", "மூச்சு விட முடியாம*", "மூச்சு வாங்கு*", "மூச்சு*", "மூச்சுத்*"],
@@ -332,7 +440,8 @@ PHRASES = [
            ["வாந்தி*", "குமட்டு*", "குமட்ட*"], ["vaanthi*", "vanthi*", "vaandhi*", "vandhi*", "kumattu*"]),
     phrase("social", "cant_sleep",
            ["can't sleep", "cannot sleep", "cant sleep", "can not sleep", "unable to sleep", "not able to sleep", "couldn't sleep",
-            "could not sleep", "trouble sleeping", "no sleep"],
+            "could not sleep", "trouble sleeping", "no sleep", "not getting sleep", "not getting any sleep", "sleep is not coming",
+            "sleep not coming", "sleep is not there", "i am not sleeping", "i'm not sleeping"],
            ["தூக்கம்* வரல*|வரவில்லை|வரலை|வரலே", "தூங்க* முடியல*|முடியவில்லை|முடியலை"],
            ["thookkam*|thookam*|thukkam* varala*|varale|varalai|varalla", "thoonga*|thunga* mudiyala*|mudila|mudiyale"]),
     phrase("social", "where_am_i",
@@ -344,7 +453,8 @@ PHRASES = [
            ["என்ன ஆச்சு*", "என்ன நடந்த*", "என்ன நடந்துச்சு*", "என்ன நடக்குது*"],
            ["enna|yenna aachu*|achu*|aachi", "enna|yenna nadanth*|nadandh*|nadakk*"]),
     phrase("social", "bored",
-           ["i am bored", "i'm bored", "im bored", "so bored", "bored", "boring", "nothing to do"],
+           ["i am bored", "i'm bored", "im bored", "so bored", "bored", "boring", "nothing to do", "time pass", "timepass", "simply sitting",
+            "just sitting", "simply sitting only", "feeling bore", "very bore"],
            ["போர் அடிக்*", "போரடிக்*", "போர் அடிச்*", "போரா* இருக்*"],
            ["bore|boru adikk*|adik*|adich*", "boradikk*", "boradik*"]),
     phrase("social", "enough",
@@ -413,7 +523,7 @@ PHRASES = [
            ["தெரியல*", "தெரியாது", "தெரியவில்லை", "தெரியலை"],
            ["theriyala*", "theriyadhu", "theriyathu", "teriyala*", "theriyalai", "theriyale"]),
     phrase("social", "name_question",
-           ["what is your name", "what's your name", "whats your name", "your name"],
+           ["what is your good name", "your good name", "what is your name", "what's your name", "whats your name", "your name"],
            ["உங்க பேர்*", "உங்க பெயர்*", "உங்கள் பெயர்*", "உன் பேர்*"],
            ["unga per*", "unga peru*", "unga peyar*", "un peru*", "un per*"]),
     phrase("social", "love", ["i love you", "love you", "love u"], ["லவ் யூ", "ஐ லவ் யூ"]),
@@ -439,6 +549,8 @@ EN_COMMON = {
     "where", "when", "what", "which", "who", "why", "how", "teeth", "brush", "open", "shut", "up", "back", "pen", "paper", "book",
     "newspaper", "read", "write", "bad", "good", "nice", "sad", "mad", "sick", "ill", "well", "better", "worse", "visit",
     "visitor", "visitors", "madam", "sir", "thanks", "sorry", "yes",
+    "super", "fever", "cough", "sugar", "pressure", "motion", "tension", "juice", "milk", "rice", "curd", "uncle", "aunty", "nature",
+    "having", "getting", "coming", "paining", "only", "itself", "simply", "kindly", "yaar", "fast", "quickly",
 }
 
 STOPWORDS = {
@@ -456,6 +568,7 @@ ROM_STOPWORDS = {
     "inga", "ingae", "irukku", "iruku", "irukkudhu", "ithu", "idhu", "adhu", "athu", "kitta", "kita", "dhaan", "thaan", "than", "podunga",
     "podu", "kudunga", "kodunga", "thaanga", "thanga", "edhavadhu", "ethavathu", "poganum", "pannanum", "pannunga", "seyyanum", "da", "di",
     "pa", "ma", "nga", "unga", "ungalukku", "avanga", "ivanga", "enna", "yenna", "ah", "la", "le",
+    "na", "naa", "yaar", "yaa", "ya", "ji", "re", "boss", "machi", "dei", "dey", "aa",
 }
 
 SPOKEN_MARKERS = {
@@ -463,7 +576,7 @@ SPOKEN_MARKERS = {
     "இங்க", "ராத்திரி", "காலைல", "இல்ல", "பண்ணணும்", "அப்புறம்", "ரொம்ப", "நாளைக்கு", "கால்ல", "கைல", "என்னோட",
     "நல்லா", "இருக்கேன்", "எப்டி", "மெதுவா", "என்னோட", "போன்ல", "பாக்க", "சாப்டேன்", "சாப்டு", "வேணாம்", "போயிட்டு", "சரியில்ல", "புரியல", "தெரியல",
 }
-SPOKEN_SUFFIXES = ("ணும்", "கிட்ட", "ங்க", "ச்சு", "க்குது", "ுது", "றீங்க", "யல", "ணும்னு", "ங்களேன்", "ன்ல")
+SPOKEN_SUFFIXES = ("ணும்", "கிட்ட", "ங்க", "ங்களா", "ச்சா", "யா", "லா", "ச்சு", "க்குது", "ுது", "றீங்க", "யல", "ணும்னு", "ங்களேன்", "ன்ல")
 
 CASE_SUFFIXES = (
     "ிலிருந்து", "ிலேருந்து", "லேருந்து", "ுக்கு", "க்கு", "ிடம்", "கிட்ட", "ோடு", "ோட", "ுடன்", "ில்", "ில", "ுல", "ல்", "ல",

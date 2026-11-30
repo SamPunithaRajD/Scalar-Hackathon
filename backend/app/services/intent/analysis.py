@@ -19,7 +19,10 @@ ACHES = {
 TOKEN = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?|[஀-௿]+")
 TAMIL = re.compile(r"[஀-௿]")
 FLAGS = ("want", "negation", "feel", "polite")
-SHOWN = ("person", "action", "need", "feeling", "body", "time", "social", "urgent", "ask", "request")
+SHOWN = ("person", "action", "need", "feeling", "body", "time", "social", "urgent", "ask", "request", "symptom")
+WHEN = {"when", "eppo", "eppa", "eppodhu", "eppothu", "yeppo", "எப்போ", "எப்போது", "எப்ப"}
+SWITCH_OFF = {"close", "shut", "off", "offu", "ஆஃப்", "ஆப்", "அணை", "அணைங்க", "அணைச்சிடுங்க", "நிறுத்து", "நிறுத்துங்க"}
+SWITCH_ON = {"open", "on", "onnu", "ஆன்", "போடு", "போடுங்க", "podu", "podunga"}
 WHERE = {"where", "where's", "wheres", "enga", "engae", "enge", "yenga", "எங்க", "எங்கே", "எங்கே?"}
 BARE_TIME = {"time", "please", "now", "the", "what", "what's", "whats", "is", "it", "tell", "me", "sir", "madam", "ma'am"}
 
@@ -55,33 +58,37 @@ def _known_word(token: str) -> bool:
 class Part:
     options: tuple[tuple[str, str, bool], ...]
     latin: bool
+    fuzzy: bool = True
 
     def matches(self, token: str) -> bool:
         if not self.latin:
+            return any(token == raw or (prefix and (token.startswith(raw) or (raw.endswith("்") and len(raw) >= 4 and token.startswith(raw[:-1]))))
+                       for raw, _, prefix in self.options)
+        if not self.fuzzy:
             return any(token == raw or (prefix and token.startswith(raw)) for raw, _, prefix in self.options)
         strict = _known_word(token)
         word = skeleton(token)
         for raw, base, prefix in self.options:
             if token == raw or (prefix and token.startswith(raw)):
                 return True
-            if not strict and (word == base or (prefix and word.startswith(base)) or (not prefix and close(word, base))):
+            if not strict and (word == base or (prefix and len(base) >= 3 and word.startswith(base)) or (not prefix and close(word, base))):
                 return True
         return False
 
 
-def _part(text: str, latin: bool) -> Part:
+def _part(text: str, latin: bool, fuzzy: bool = True) -> Part:
     options = []
     for option in text.split("|"):
         raw = option.rstrip("*")
         options.append((raw, skeleton(raw) if latin else raw, option.endswith("*")))
-    return Part(tuple(options), latin)
+    return Part(tuple(options), latin, fuzzy)
 
 
 _PHRASES: list[tuple[str, str, str, list[Part]]] = []
 for _phrase in PHRASES:
     for _script, _texts in (("en", _phrase.en), ("ta", _phrase.ta), ("rom", _phrase.rom)):
         for _text in _texts:
-            _parts = [_part(word, _script != "ta") for word in _text.lower().split()]
+            _parts = [_part(word, _script != "ta", _script == "rom") for word in _text.lower().split()]
             _PHRASES.append((_phrase.kind, _phrase.key, _script, _parts))
 _PHRASES.sort(key=lambda item: (-len(item[3]), -sum(len(raw) for part in item[3] for raw, _, _ in part.options)))
 
@@ -290,7 +297,9 @@ def analyse(transcript: str, requested: str | None = None) -> Analysis:
         elif token not in STOPWORDS and skeleton(token) not in _ROM_STOP and token not in result.unknown:
             result.unknown.append(token)
 
-    for token in tokens:
+    for index, token in enumerate(tokens):
+        if index in used:
+            continue
         part = ACHES.get(token) or next((body for word, body in ACHES.items() if not word.isascii() and token.startswith(word) and "வலி" in token), None)
         if part or (TAMIL.match(token) and "வலி" in token) or (token.isascii() and len(token) > 6 and token.endswith(("vali", "valikudhu", "valikuthu"))):
             result.add("pain", "pain", token)
@@ -313,6 +322,16 @@ def analyse(transcript: str, requested: str | None = None) -> Analysis:
         result.add("polite", "please", "help")
     if result.has("social", "not_well") and result.has("negation"):
         result.remove("negation", "no")
+    switched = [key for key in ("fan", "light", "tv") if result.has("need", key)]
+    if switched and any(token in SWITCH_OFF for token in tokens):
+        result.add("negation", "no", "off")
+    elif switched and any(token in SWITCH_ON for token in tokens):
+        result.remove("negation", "no")
+    if result.has("need", "dish_curd_rice"):
+        result.remove("need", "dish_rice")
+    when = [index for index, token in enumerate(tokens) if token in WHEN and index not in used]
+    if when and result.has("person") and not result.has("ask"):
+        result.add("ask", "when_come", tokens[when[0]])
     if result.has("pain") and not result.has("body") and "back" in tokens:
         result.add("body", "back", "back")
     where = [index for index, token in enumerate(tokens) if token in WHERE and index not in used]
@@ -341,6 +360,7 @@ def summary(analysis: Analysis) -> dict:
         "urgent": grouped["urgent"],
         "questions": grouped["ask"],
         "requests": grouped["request"],
+        "symptoms": grouped["symptom"],
         "negated": analysis.has("negation"),
         "past": analysis.past,
         "language_mix": analysis.mix,
