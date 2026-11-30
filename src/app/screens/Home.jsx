@@ -72,9 +72,9 @@ function Kpi({ label, value, note, bars, tone, children }) {
         <p className="pt-1 text-desc leading-tight text-fg-muted">{label}</p>
         {children}
       </div>
-      <p className="mt-3 flex h-12 items-center truncate text-[clamp(1.6rem,2.6vw,2.1rem)] font-semibold leading-none tracking-[-0.03em]">{value}</p>
+      <p className="mt-3 flex min-h-[3rem] items-center break-words text-[1.6rem] font-semibold leading-tight tracking-[-0.03em] [overflow-wrap:anywhere] sm:text-[clamp(1.6rem,2.6vw,2.1rem)] [&:lang(ta)]:text-[1.35rem] sm:[&:lang(ta)]:text-[clamp(1.3rem,1.9vw,1.65rem)]">{value}</p>
       <p className={`mt-2 font-mono text-[0.68rem] uppercase leading-snug tracking-[0.1em] text-fg-soft ${bars ? 'sm:pr-16' : ''}`}>{note}</p>
-      {bars && <span className="absolute bottom-5 right-5 hidden sm:block"><Bars values={bars} tone={tone} /></span>}
+      {bars && <span className="absolute bottom-5 right-5"><Bars values={bars} tone={tone} /></span>}
     </motion.div>
   )
 }
@@ -101,7 +101,7 @@ export function Home() {
 
   return (
     <div className="grid gap-5">
-      <motion.div className="order-2 grid grid-cols-2 gap-3 sm:order-none xl:grid-cols-4" {...list}>
+      <motion.div className="order-2 grid grid-cols-1 gap-3 sm:order-none sm:grid-cols-2 xl:grid-cols-4" {...list}>
         <Kpi label={t('home.saved')} value={expressions.length} note={t('home.kpi.savedNote', { n: groups })} bars={byCategory} tone="warm">
           <span className="text-fg-soft"><Icon name="save" size={20} /></span>
         </Kpi>

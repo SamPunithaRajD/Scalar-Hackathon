@@ -313,7 +313,7 @@ export const strings = {
     'home.kpi.savedNote': '{n} பிரிவுகளில்', 'home.kpi.recentNote': 'இந்தச் சாதனத்தில் மட்டும்',
     'home.kpi.languageNote': 'பேச்சும் பரிந்துரைகளும் இதைப் பின்பற்றும்', 'home.kpi.switch': 'மாற்று',
     'home.kpi.engine': 'பேச்சு இயந்திரம்', 'home.kpi.engineNote': 'உங்கள் சர்வரில் Whisper',
-    'home.kpi.ready': 'தயார்', 'home.kpi.available': 'கிடைக்கிறது', 'home.kpi.offline': 'இணைப்பில் இல்லை', 'home.kpi.checking': 'சரிபார்க்கிறது',
+    'home.kpi.ready': 'தயார்', 'home.kpi.available': 'உள்ளது', 'home.kpi.offline': 'ஆஃப்லைன்', 'home.kpi.checking': 'சோதனை…',
     'home.tools': 'விரைவுக் கருவிகள்', 'home.flow': 'ஒரு செய்தி எப்படி உருவாகிறது',
     'home.flow.speak': 'பேசுங்கள்', 'home.flow.choose': 'தேர்வு செய்யுங்கள்', 'home.flow.confirm': 'உறுதிசெய்யுங்கள்', 'home.flow.share': 'சத்தமாகப் பகிருங்கள்',
     'source.IntentBridge': 'IntentBridge', 'source.Conversation': 'உரையாடல்',
