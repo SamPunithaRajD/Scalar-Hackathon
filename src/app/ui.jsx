@@ -6,14 +6,14 @@ import { useApp } from './state.jsx'
 
 export function Card({ as: Tag = 'section', className = '', children, ...props }) {
   return (
-    <Tag className={`rounded-3xl border border-line bg-surface p-5 shadow-soft sm:p-6 ${className}`} {...props}>
+    <Tag className={`rounded-xl border border-line bg-surface/70 p-5 sm:p-6 ${className}`} {...props}>
       {children}
     </Tag>
   )
 }
 
 export function Label({ children, className = '' }) {
-  return <p className={`text-label font-bold uppercase tracking-[0.08em] text-fg-soft ${className}`}>{children}</p>
+  return <p className={`font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em] text-fg-soft ${className}`}>{children}</p>
 }
 
 export function SpeakButton({ text, id = text, variant = 'line', size = 'lg', label, className = '' }) {

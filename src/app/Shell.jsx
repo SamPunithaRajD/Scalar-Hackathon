@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Mark, Wordmark } from '../components/Brand.jsx'
+import { Mark } from '../components/Brand.jsx'
 import { Button } from '../components/Button.jsx'
 import { Icon } from '../components/icons.jsx'
 import { LANGUAGES } from '../i18n/strings.js'
@@ -18,14 +18,16 @@ import { IntentBridge } from './screens/IntentBridge.jsx'
 import { VoiceStudio } from './screens/VoiceStudio.jsx'
 
 const NAV = [
-  { id: 'home', icon: 'home' },
-  { id: 'voice', icon: 'mic' },
-  { id: 'bridge', icon: 'bridge' },
-  { id: 'feelings', icon: 'feelings' },
-  { id: 'pictures', icon: 'pictures' },
-  { id: 'chat', icon: 'chat' },
-  { id: 'library', icon: 'save' },
+  { id: 'home', icon: 'home', group: 'speak' },
+  { id: 'voice', icon: 'mic', group: 'speak' },
+  { id: 'bridge', icon: 'bridge', group: 'speak' },
+  { id: 'feelings', icon: 'feelings', group: 'boards' },
+  { id: 'pictures', icon: 'pictures', group: 'boards' },
+  { id: 'chat', icon: 'chat', group: 'people' },
+  { id: 'library', icon: 'save', group: 'people' },
 ]
+
+const GROUPS = ['speak', 'boards', 'people']
 
 const VIEWS = { home: Home, voice: VoiceStudio, bridge: IntentBridge, feelings: Feelings, pictures: Pictures, chat: Conversations, library: Expressions }
 
@@ -75,40 +77,69 @@ function Workspace() {
     <div className={`app-wash min-h-[100svh] font-read text-body text-fg ${calm ? 'calm' : ''}`}>
       <a className="skip-link" href="#app-content">{t('nav.skip')}</a>
 
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[288px] flex-col overflow-y-auto [scrollbar-width:thin] border-r border-line bg-surface/85 px-4 pb-5 pt-6 backdrop-blur-xl lg:flex">
-        <div className="px-2 font-sans"><Wordmark href="/" label={t('nav.website')} /></div>
-        <nav aria-label={t('nav.tools')} className="mt-8 grid gap-1">
-          {NAV.map((item) => (
-            <NavButton key={item.id} item={item} active={screen === item.id} onClick={() => openScreen(item.id)} layoutGroup="side" />
-          ))}
-        </nav>
-        <div className="mt-auto grid gap-4 pt-6">
-          <SettingsPanel />
-          <ServiceStatus />
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col border-r border-line bg-surface/70 backdrop-blur-xl lg:flex">
+        <a href="/" className="flex h-16 shrink-0 items-center gap-2.5 border-b border-line px-5" aria-label={t('nav.website')}>
+          <Mark size={28} />
+          <span lang="en" className="font-mono text-[0.78rem] font-semibold uppercase tracking-[0.16em]">FoundationSpeech</span>
+        </a>
+        <div className="flex flex-1 flex-col overflow-y-auto px-3 pb-4 pt-5 [scrollbar-width:thin]">
+          <nav aria-label={t('nav.tools')} className="grid gap-5">
+            {GROUPS.map((group) => (
+              <div key={group}>
+                <p className="mb-1.5 px-3 font-mono text-[0.66rem] font-medium uppercase tracking-[0.2em] text-fg-soft">{t(`nav.group.${group}`)}</p>
+                <div className="grid gap-0.5">
+                  {NAV.filter((item) => item.group === group).map((item) => (
+                    <NavButton key={item.id} item={item} active={screen === item.id} onClick={() => openScreen(item.id)} layoutGroup="side" />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </nav>
+          <div className="mt-auto grid gap-3 pt-6">
+            <p className="px-3 font-mono text-[0.66rem] font-medium uppercase tracking-[0.2em] text-fg-soft">{t('nav.group.prefs')}</p>
+            <SettingsPanel />
+            <ServiceStatus />
+          </div>
         </div>
       </aside>
 
       <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-line bg-surface/90 px-4 py-3 backdrop-blur-xl lg:hidden">
-        <a href="/" className="flex min-h-[44px] items-center gap-2 font-sans font-semibold" aria-label={t('nav.website')}>
-          <Mark size={32} /> Foundation
+        <a href="/" lang="en" className="flex min-h-[44px] items-center gap-2 font-mono text-[0.8rem] font-semibold uppercase tracking-[0.14em]" aria-label={t('nav.website')}>
+          <Mark size={30} /> Foundation
         </a>
         <MobileSettings />
       </header>
 
-      <div className="lg:pl-[288px]">
-        <div className="mx-auto max-w-[60rem] px-4 pb-32 pt-5 sm:px-8 lg:pb-16 lg:pt-10">
-          <header className="flex flex-wrap items-start justify-between gap-4">
+      <div className="lg:pl-[264px]">
+        <div className="sticky top-0 z-20 hidden h-16 items-center justify-between gap-4 border-b border-line bg-canvas/75 px-8 backdrop-blur-xl lg:flex">
+          <div className="flex min-w-0 items-center gap-3 text-desc">
+            <span className="text-fg-soft"><Icon name="home" size={18} /></span>
+            <button type="button" onClick={() => openScreen('home')} className="text-fg-muted hover:text-fg">FoundationSpeech</button>
+            <span className="text-fg-soft" aria-hidden="true">/</span>
+            <span className="truncate font-semibold">{t(`nav.${screen}`)}</span>
+            <LiveBadge />
+          </div>
+          <Button variant="line" size="md" onClick={() => setHelpOpen(true)} aria-haspopup="dialog">
+            <Icon name="help" size={20} /> {t('common.help')}
+          </Button>
+        </div>
+
+        <div className="mx-auto max-w-[72rem] px-4 pb-32 pt-5 sm:px-8 lg:pb-16 lg:pt-8">
+          <header className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <p className="text-label font-bold uppercase tracking-[0.08em] text-fg-soft">{screen === 'home' ? t(greetingKey()) : 'FoundationSpeech'}</p>
-              <h1 className="mt-1 text-heading font-bold">{title}</h1>
+              <p className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em] text-warm-ink">{screen === 'home' ? t(greetingKey()) : `// ${t(`nav.${screen}`)}`}</p>
+              <h1 className="mt-2 text-heading font-semibold tracking-[-0.02em]">{title}</h1>
               <p id="screen-help" className="mt-1.5 text-desc text-fg-muted">{help}</p>
             </div>
-            <Button variant="line" size="md" onClick={() => setHelpOpen(true)} aria-haspopup="dialog">
-              <Icon name="help" size={22} /> {t('common.help')}
-            </Button>
+            <div className="flex items-center gap-2">
+              {screen === 'home' && <Today />}
+              <Button className="lg:hidden" variant="line" size="md" onClick={() => setHelpOpen(true)} aria-haspopup="dialog">
+                <Icon name="help" size={20} /> {t('common.help')}
+              </Button>
+            </div>
           </header>
 
-          <main id="app-content" className="mt-6" aria-describedby="screen-help">
+          <main id="app-content" className="mt-7" aria-describedby="screen-help">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={screen} {...(calm ? {} : screenSwap)}>
                 <View />
@@ -149,13 +180,37 @@ function NavButton({ item, active, onClick, layoutGroup }) {
       type="button"
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
-      className={`relative flex min-h-[48px] items-center gap-3 rounded-2xl px-4 text-left text-ui transition-colors ${active ? 'font-bold text-accent' : 'text-fg-muted hover:bg-surface-2 hover:text-fg'}`}
+      className={`relative flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-left text-ui transition-colors ${active ? 'font-semibold text-fg' : 'text-fg-muted hover:bg-surface-2/70 hover:text-fg'}`}
     >
-      {active && <motion.span layoutId={`${layoutGroup}-active`} className="absolute inset-0 rounded-2xl bg-accent-soft" transition={spring.soft} />}
-      {active && <motion.span layoutId={`${layoutGroup}-bar`} className="absolute left-0 top-3 bottom-3 w-1 rounded-full bg-warm" transition={spring.soft} />}
-      <span className="relative"><Icon name={item.icon} size={22} /></span>
+      {active && <motion.span layoutId={`${layoutGroup}-active`} className="absolute inset-0 rounded-lg border border-line bg-surface-2" transition={spring.soft} />}
+      {active && <motion.span layoutId={`${layoutGroup}-bar`} className="absolute -left-3 bottom-2.5 top-2.5 w-[3px] rounded-r-full bg-warm" transition={spring.soft} />}
+      <span className={`relative ${active ? 'text-warm' : ''}`}><Icon name={item.icon} size={20} /></span>
       <span className="relative">{t(`nav.${item.id}`)}</span>
     </button>
+  )
+}
+
+function LiveBadge() {
+  const { service } = useApp()
+  const { t } = useT()
+  const tone = service.status === 'offline' ? 'bg-warning' : service.status === 'checking' ? 'bg-fg-soft' : 'bg-success'
+  const label = service.status === 'offline' ? t('top.offline') : service.status === 'checking' ? t('top.checking') : t('top.local')
+  return (
+    <span className="ml-2 hidden items-center gap-2 rounded-full border border-line px-2.5 py-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-fg-muted xl:inline-flex">
+      <span className={`h-1.5 w-1.5 rounded-full ${tone}`} />
+      {label}
+    </span>
+  )
+}
+
+function Today() {
+  const { language } = useT()
+  const date = new Date().toLocaleDateString(`${language}-IN`, { weekday: 'long', day: 'numeric', month: 'long' })
+  return (
+    <span className="hidden min-h-[44px] items-center gap-2 rounded-lg border border-line bg-surface/60 px-3.5 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-fg-muted sm:inline-flex">
+      <span className="h-1.5 w-1.5 rounded-full bg-warm" aria-hidden="true" />
+      {date}
+    </span>
   )
 }
 
@@ -166,7 +221,7 @@ function Toggle({ label, icon, checked, onChange }) {
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className="flex min-h-[48px] w-full items-center gap-3 rounded-2xl px-3 text-left text-ui hover:bg-surface-2"
+      className="flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 text-left text-ui hover:bg-surface-2/70"
     >
       <Icon name={icon} size={22} />
       <span className="flex-1">{label}</span>
@@ -197,13 +252,13 @@ function LanguageSwitch({ value, onChange }) {
   const { t } = useT()
   return (
     <fieldset className="px-1">
-      <legend className="mb-2 px-2 text-label font-bold uppercase tracking-[0.08em] text-fg-soft">{t('settings.language')} · {value === 'ta' ? 'Language' : 'மொழி'}</legend>
-      <div className="grid grid-cols-2 gap-1 rounded-2xl bg-canvas p-1">
+      <legend className="mb-2 px-2 text-desc text-fg-muted">{t('settings.language')} · {value === 'ta' ? 'Language' : 'மொழி'}</legend>
+      <div className="grid grid-cols-2 gap-1 rounded-lg border border-line bg-canvas/60 p-1">
         {LANGUAGES.map((item) => (
           <label
             key={item.code}
             lang={item.code}
-            className={`relative flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl text-ui focus-within:ring-2 focus-within:ring-accent ${value === item.code ? 'bg-accent font-bold text-on-accent' : 'text-fg-muted hover:text-fg'}`}
+            className={`relative flex min-h-[40px] cursor-pointer items-center justify-center rounded-md text-ui focus-within:ring-2 focus-within:ring-accent ${value === item.code ? 'bg-accent font-bold text-on-accent' : 'text-fg-muted hover:text-fg'}`}
           >
             <input type="radio" name="app-language" className="sr-only" checked={value === item.code} onChange={() => onChange(item.code)} />
             {item.label}
@@ -234,7 +289,7 @@ function ServiceStatus() {
     [voices.en ? 'bg-success' : 'bg-warning', t(voices.en ? 'status.voiceEn' : 'status.noVoiceEn')],
   ]
   return (
-    <div className="rounded-2xl bg-canvas p-3 text-meta" role="status">
+    <div className="rounded-lg border border-line bg-canvas/60 p-3 text-meta" role="status">
       {rows.map(([dot, label], i) => (
         <p key={label} className={`flex items-center gap-2 ${i ? 'mt-1.5' : ''}`}>
           <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${dot}`} aria-hidden="true" />
@@ -305,7 +360,7 @@ function Toast() {
   const { toast, dismissToast } = useApp()
   const { t } = useT()
   return (
-    <div aria-live="polite" className="pointer-events-none fixed inset-x-4 top-20 z-50 flex justify-center lg:left-[288px] lg:top-6">
+    <div aria-live="polite" className="pointer-events-none fixed inset-x-4 top-20 z-50 flex justify-center lg:left-[264px] lg:top-20">
       <AnimatePresence>
         {toast && (
           <motion.div

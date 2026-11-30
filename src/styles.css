@@ -278,3 +278,9 @@
 @media (prefers-reduced-motion: reduce) {
   .landing-bar { animation: none; }
 }
+
+.font-mono:lang(ta) {
+  font-family: 'Atkinson Hyperlegible', 'Noto Sans Tamil', system-ui, sans-serif;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
