@@ -43,6 +43,9 @@ async def transcribe(request: Request, file: UploadFile = File(...), language: s
 
     data = await file.read(settings.max_upload_mb * 1024 * 1024 + 1)
     audio.check_upload(file.filename, file.content_type, data, settings.max_upload_mb * 1024 * 1024)
+    state = whisper.status()
+    if not state["available"]:
+        raise ApiError(503, "TRANSCRIPTION_UNAVAILABLE", state["detail"])
     samples = await run_in_threadpool(audio.decode, data)
     duration = audio.check_samples(samples, settings.min_audio_seconds, settings.max_audio_seconds)
     result = await run_in_threadpool(whisper.transcribe, samples, requested)
