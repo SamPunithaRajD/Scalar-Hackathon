@@ -296,9 +296,24 @@ flowchart TD
 > [!TIP]
 > All you need is Docker. No API keys, no cloud account.
 
+**1. Get the code**
+
 ```bash
 git clone https://github.com/SamPunithaRajD/Scalar-Hackathon.git
 cd Scalar-Hackathon
+```
+
+**2. Build the Tamil speech model** (once, about 10 minutes, needs internet)
+
+```bash
+docker compose run --rm tamil-model
+```
+
+This downloads [`vasista22/whisper-tamil-small`](https://huggingface.co/vasista22/whisper-tamil-small) and converts it into `models/tamil` (about 240 MB). Skip it and the app still runs, but Tamil uses the standard Whisper model, with about three times more character errors (20.2% against 7.2%).
+
+**3. Start the app**
+
+```bash
 docker compose up --build
 ```
 
@@ -307,7 +322,10 @@ docker compose up --build
 | 🌐 App and landing page | <http://localhost:8080> |
 | 📘 API documentation | <http://localhost:8000/api/docs> |
 
-The first transcription downloads the Whisper model once (about 486 MB) into the `whisper-models` volume. After that it works with no network at all. IntentBridge needs no download. Stop with `docker compose down`, and add `-v` to delete the model too.
+The first transcription downloads Whisper `small` once (about 486 MB) into the `whisper-models` volume. After that, speech works with no network at all. IntentBridge needs no download. Stop with `docker compose down`, and add `-v` to delete the downloaded model too.
+
+> [!NOTE]
+> Use Chrome or Edge on `localhost`, and allow the microphone. Speech output uses the voices installed on the computer: on Windows, add the Tamil voice under *Settings → Time & language → Speech* for Tamil to be spoken aloud.
 
 <details>
 <summary><b>Local development without Docker</b></summary>
@@ -336,11 +354,13 @@ The dev server runs at <http://localhost:5173> and proxies `/api` to port 8000. 
 <summary><b>Tamil model setup</b></summary>
 <br>
 
+With Docker, `docker compose run --rm tamil-model` does everything. Without Docker, install `torch`, `transformers` and `ctranslate2`, then run:
+
 ```bash
 python ml/export.py --model vasista22/whisper-tamil-small --out models/tamil
 ```
 
-Restart the backend. The weights stay out of git. Without the folder, Tamil uses the default model.
+Restart the backend. The weights stay out of git. Without the folder, Tamil uses the default model. To keep the model somewhere else, set `FSA_TAMIL_MODEL_DIR` in `.env`.
 
 </details>
 
